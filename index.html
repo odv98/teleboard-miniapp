@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark"><head>
+<html lang="ru" data-theme="dark">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>TeleBoard — Мини-приложение онлайн-доски</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     /* Строгая чёрно-белая палитра и переменные темы */
     :root[data-theme="dark"] {
       --bg-main: #070708;
-      --bg-elevated: rgba(20, 20, 23, 0.78);
-      --bg-glass: rgba(28, 28, 32, 0.72);
-      --bg-glass-strong: rgba(34, 34, 39, 0.9);
+      --bg-elevated: rgba(20, 20, 23, 0.84);
+      --bg-glass: rgba(28, 28, 32, 0.74);
+      --bg-glass-strong: rgba(34, 34, 39, 0.92);
       --text-primary: #ffffff;
       --text-secondary: rgba(255, 255, 255, 0.65);
       --border-subtle: rgba(255, 255, 255, 0.14);
@@ -24,9 +25,9 @@
 
     :root[data-theme="light"] {
       --bg-main: #f3f3f5;
-      --bg-elevated: rgba(255, 255, 255, 0.82);
-      --bg-glass: rgba(255, 255, 255, 0.72);
-      --bg-glass-strong: rgba(255, 255, 255, 0.92);
+      --bg-elevated: rgba(255, 255, 255, 0.88);
+      --bg-glass: rgba(255, 255, 255, 0.74);
+      --bg-glass-strong: rgba(255, 255, 255, 0.94);
       --text-primary: #0b0b0d;
       --text-secondary: rgba(11, 11, 13, 0.62);
       --border-subtle: rgba(0, 0, 0, 0.12);
@@ -71,7 +72,6 @@
       box-shadow: var(--shadow-glass);
     }
 
-    /* Пружинный отклик кнопок */
     .spring-btn {
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, opacity 0.2s ease;
     }
@@ -79,7 +79,6 @@
       transform: scale(0.92);
     }
 
-    /* Рабочая область доски */
     #board-viewport {
       position: relative;
       width: 100vw;
@@ -104,7 +103,6 @@
       border: 1px solid var(--border-subtle);
     }
 
-    /* Живые курсоры участников */
     .remote-cursor {
       position: absolute;
       pointer-events: none;
@@ -126,7 +124,6 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
-    /* Всплывающие реакции */
     @keyframes floatReaction {
       0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
       20% { opacity: 1; transform: translate(-50%, -24px) scale(1.15); }
@@ -141,7 +138,6 @@
       animation: floatReaction 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Текстовые блоки и боковое меню редактирования */
     #text-layer {
       position: absolute;
       inset: 0;
@@ -199,7 +195,6 @@
       display: flex;
     }
 
-    /* Индикатор размера ластика на доске */
     #eraser-cursor {
       position: fixed;
       pointer-events: none;
@@ -219,7 +214,6 @@
       display: none;
     }
 
-    /* Выдвижная нижняя шторка */
     .bottom-sheet {
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -227,7 +221,6 @@
       transform: translateY(105%);
     }
 
-    /* Кастомный скроллбар внутри шторки */
     .thin-scroll::-webkit-scrollbar {
       width: 5px;
       height: 5px;
@@ -237,14 +230,13 @@
       border-radius: 999px;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.relative{position:relative}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-0{bottom:0px}.bottom-24{bottom:6rem}.bottom-3{bottom:0.75rem}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.left-3{left:0.75rem}.right-3{right:0.75rem}.right-5{right:1.25rem}.top-16{top:4rem}.top-3{top:0.75rem}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[100\]{z-index:100}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:0.25rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-full{height:100%}.h-2{height:0.5rem}.max-h-\[72dvh\]{max-height:72dvh}.w-10{width:2.5rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.w-2{width:0.5rem}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-\[120px\]{max-width:120px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded{border-radius:0.25rem}.rounded-lg{border-radius:0.5rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-0{border-width:0px}.border-t{border-top-width:1px}.border-black\/20{border-color:rgb(0 0 0 / 0.2)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-transparent{background-color:transparent}.p-1{padding:0.25rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pb-20{padding-bottom:5rem}.pb-6{padding-bottom:1.5rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-5{padding-top:1.25rem}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.accent-current{accent-color:currentColor}.opacity-0{opacity:0}.opacity-40{opacity:0.4}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:max-w-\[200px\]{max-width:200px}}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.relative{position:relative}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-0{bottom:0px}.bottom-24{bottom:6rem}.bottom-3{bottom:0.75rem}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.left-3{left:0.75rem}.right-3{right:0.75rem}.right-5{right:1.25rem}.top-16{top:4rem}.top-3{top:0.75rem}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[100\]{z-index:100}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:0.25rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-2{height:0.5rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-full{height:100%}.max-h-\[72dvh\]{max-height:72dvh}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-\[120px\]{max-width:120px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded{border-radius:0.25rem}.rounded-lg{border-radius:0.5rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-0{border-width:0px}.border-t{border-top-width:1px}.border-black\/20{border-color:rgb(0 0 0 / 0.2)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-transparent{background-color:transparent}.p-1{padding:0.25rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pb-20{padding-bottom:5rem}.pb-6{padding-bottom:1.5rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-5{padding-top:1.25rem}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.accent-current{accent-color:currentColor}.opacity-0{opacity:0}.opacity-40{opacity:0.4}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:max-w-\[200px\]{max-width:200px}}</style></head>
+</head>
 <body>
   <!-- Уведомление вместо alert() -->
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 rounded-full glass-strong text-xs font-medium opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <!-- ЛОББИ КОМНАТ -->
   <section id="lobby-screen" class="relative w-full h-full flex flex-col max-w-xl mx-auto px-4 pt-5 pb-6 overflow-y-auto thin-scroll">
-    <!-- Верхняя шапка -->
     <header class="flex items-center justify-between gap-3 mb-4">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-2xl glass flex items-center justify-center font-bold text-lg">
@@ -266,7 +258,7 @@
       <div class="flex items-center justify-between gap-3 mb-3">
         <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary)">Ваш профиль</span>
         <span id="sync-status-lobby" class="text-[11px] px-2.5 py-0.5 rounded-full border" style="border-color: var(--border-subtle); color: var(--text-secondary)">
-          Синхронизация активна
+          Подключение...
         </span>
       </div>
       <div class="flex items-center gap-3">
@@ -299,41 +291,7 @@
     </div>
 
     <!-- Список комнат -->
-    <div id="rooms-list" class="flex-1 space-y-2.5 pb-20">
-          <div class="glass rounded-2xl p-4 flex items-center justify-between gap-3 spring-btn cursor-pointer" data-enter-room="r_pub_1">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="font-semibold text-sm truncate">Общая доска</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full border font-mono" style="border-color: var(--border-subtle); color: var(--text-secondary)">
-                  ПУБЛ
-                </span>
-              </div>
-              <div class="text-xs mt-1 font-mono" style="color: var(--text-secondary)">
-                Код: PUB-101 • Объектов: 0
-              </div>
-            </div>
-            <button class="px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0" style="background: var(--accent); color: var(--accent-contrast)">
-              Войти
-            </button>
-          </div>
-        
-          <div class="glass rounded-2xl p-4 flex items-center justify-between gap-3 spring-btn cursor-pointer" data-enter-room="r_pub_2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="font-semibold text-sm truncate">Идеи и заметки</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full border font-mono" style="border-color: var(--border-subtle); color: var(--text-secondary)">
-                  ПУБЛ
-                </span>
-              </div>
-              <div class="text-xs mt-1 font-mono" style="color: var(--text-secondary)">
-                Код: PUB-202 • Объектов: 0
-              </div>
-            </div>
-            <button class="px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0" style="background: var(--accent); color: var(--accent-contrast)">
-              Войти
-            </button>
-          </div>
-        </div>
+    <div id="rooms-list" class="flex-1 space-y-2.5 pb-20"></div>
 
     <!-- Кнопка создания новой комнаты -->
     <button id="open-create-room-btn" class="spring-btn fixed bottom-6 right-5 px-5 py-3.5 rounded-full glass-strong font-semibold text-sm flex items-center gap-2 z-20" style="background: var(--accent); color: var(--accent-contrast)">
@@ -343,7 +301,6 @@
 
   <!-- ЭКРАН ДОСКИ -->
   <section id="board-screen" class="relative w-full h-full hidden">
-    <!-- Верхняя панель -->
     <div class="fixed top-3 left-3 right-3 z-40 flex items-center justify-between gap-2 pointer-events-none">
       <div class="flex items-center gap-2 pointer-events-auto">
         <button id="back-to-lobby-btn" class="spring-btn px-3 py-2 rounded-2xl glass text-xs font-semibold">
@@ -369,12 +326,11 @@
       </div>
     </div>
 
-    <!-- Панель масштаба и расширения как на карте -->
     <div class="fixed top-16 right-3 z-30 flex flex-col items-end gap-2">
       <div class="glass rounded-2xl p-1 flex items-center gap-1">
         <button id="zoom-out-btn" class="spring-btn w-8 h-8 rounded-xl flex items-center justify-center text-sm font-bold">−</button>
-        <button id="zoom-reset-btn" class="spring-btn px-2 h-8 rounded-xl text-xs font-semibold" title="Центр и 100%">
-          <span id="zoom-percent-label">84%</span>
+        <button id="zoom-reset-btn" class="spring-btn px-2 h-8 rounded-xl text-xs font-semibold" title="Центр и масштаб">
+          <span id="zoom-percent-label">100%</span>
         </button>
         <button id="zoom-in-btn" class="spring-btn w-8 h-8 rounded-xl flex items-center justify-center text-sm font-bold">+</button>
       </div>
@@ -383,7 +339,6 @@
       </div>
     </div>
 
-    <!-- Быстрые реакции -->
     <div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full glass">
       <button class="reaction-btn spring-btn text-base px-1.5" data-emoji="👍">👍</button>
       <button class="reaction-btn spring-btn text-base px-1.5" data-emoji="🔥">🔥</button>
@@ -394,36 +349,17 @@
       <button class="reaction-btn spring-btn text-base px-1.5" data-emoji="😡">😡</button>
     </div>
 
-    <!-- Вьюпорт доски -->
     <div id="board-viewport">
-      <div id="board-world" style="width: 2400px; height: 1600px; transform: translate(-180px, -315px) scale(0.84);">
-        <canvas id="board-canvas" width="2400" height="1600"></canvas>
-        <div id="text-layer"><div class="text-item-wrap selected" data-tx-id="tx_1797518492687_s0p" style="left: 1140px; top: 780px;"><div class="text-item-box" contenteditable="true" style="color: rgb(255, 255, 255); font-size: 20px; font-family: Inter, sans-serif;">привет</div><div class="text-side-toolbar glass-strong">
-          <div class="flex items-center justify-between gap-1">
-            <button type="button" class="edit-tx-btn spring-btn px-2 py-1 rounded-lg text-[11px] font-semibold" style="background: var(--accent); color: var(--accent-contrast)">Править</button>
-            <button type="button" class="del-tx-btn spring-btn px-2 py-1 rounded-lg text-[11px] font-semibold border" style="border-color: var(--border-subtle)">Удалить</button>
-          </div>
-          <select class="tx-font-select w-full px-2 py-1 rounded-lg text-xs border outline-none" style="background: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary)">
-            <option value="'Inter', sans-serif" selected="">Inter (обычный)</option>
-            <option value="'Playfair Display', serif">Playfair (заголовок)</option>
-            <option value="'JetBrains Mono', monospace">Mono (код)</option>
-          </select>
-          <div class="flex items-center gap-2">
-            <input type="range" min="12" max="96" value="20" class="tx-size-range flex-1 accent-current">
-            <span class="tx-size-val text-[11px] font-mono w-10 text-right">20px</span>
-          </div>
-          <div class="flex items-center justify-between">
-            <span class="text-[11px]" style="color: var(--text-secondary)">Цвет</span>
-            <input type="color" value="#ffffff" class="tx-color-input w-7 h-6 rounded border-0 bg-transparent cursor-pointer">
-          </div>
-        </div></div></div>
+      <div id="board-world">
+        <canvas id="board-canvas"></canvas>
+        <div id="text-layer"></div>
         <div id="cursors-layer"></div>
         <div id="reactions-layer"></div>
       </div>
     </div>
 
-    <!-- Настройки цвета, толщины и фона над доком -->
-    <div id="style-popover" class="fixed bottom-24 left-3 right-3 max-w-md mx-auto z-40 glass-strong rounded-3xl p-3.5 space-y-3">
+    <!-- Настройки цвета, толщины и сетки -->
+    <div id="style-popover" class="hidden fixed bottom-24 left-3 right-3 max-w-md mx-auto z-40 glass-strong rounded-3xl p-3.5 space-y-3">
       <div class="flex items-center justify-between gap-2">
         <span class="text-xs font-semibold" style="color: var(--text-secondary)">Цвет</span>
         <div class="flex items-center gap-1.5">
@@ -462,27 +398,23 @@
           </span>
           <span class="text-xs font-semibold truncate">Размер стёрки</span>
         </div>
-        <span id="eraser-size-badge" class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg border shrink-0" style="border-color: var(--border-subtle)">10px</span>
+        <span id="eraser-size-badge" class="text-xs font-mono font-bold px-2 py-0.5 rounded-lg border shrink-0" style="border-color: var(--border-subtle)">14px</span>
       </div>
 
       <div class="flex items-center gap-2.5">
-        <input id="eraser-size-slider" type="range" min="2" max="48" value="4" class="flex-1 accent-current">
+        <input id="eraser-size-slider" type="range" min="4" max="64" value="14" class="flex-1 accent-current">
       </div>
 
-      <div class="grid grid-cols-3 gap-1 p-1 rounded-xl border" style="background: var(--bg-main); border-color: var(--border-subtle)">
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl border" style="background: var(--bg-main); border-color: var(--border-subtle)">
         <button type="button" class="eraser-mode-btn spring-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all" data-eraser-mode="normal">
           Обычный
         </button>
         <button type="button" class="eraser-mode-btn spring-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all" data-eraser-mode="chunk">
-          По куску
-        </button>
-        <button type="button" class="eraser-mode-btn spring-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all" data-eraser-mode="knife">
-          Ножиком
+          По объекту
         </button>
       </div>
     </div>
 
-    <!-- Круглый индикатор стёрки на холсте -->
     <div id="eraser-cursor"></div>
     <svg id="knife-line-overlay" width="100%" height="100%">
       <line id="knife-cut-line" x1="0" y1="0" x2="0" y2="0" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="6 4"></line>
@@ -490,7 +422,7 @@
 
     <!-- Нижний док инструментов -->
     <div class="fixed bottom-3 left-3 right-3 max-w-2xl mx-auto z-40 glass-strong rounded-3xl px-2.5 py-2 flex items-center justify-between gap-1.5 overflow-x-auto thin-scroll">
-      <button class="tool-btn spring-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" data-tool="select" title="Рука (перемещение)" aria-label="Рука" style="background: var(--accent); color: var(--accent-contrast);">
+      <button class="tool-btn spring-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" data-tool="select" title="Рука (перемещение)" aria-label="Рука">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
           <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path>
@@ -498,19 +430,19 @@
           <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
         </svg>
       </button>
-      <button class="tool-btn spring-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" data-tool="pen" title="Ручка" aria-label="Ручка" style="background: transparent; color: var(--text-primary);">
+      <button class="tool-btn spring-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" data-tool="pen" title="Ручка" aria-label="Ручка">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
           <path d="m15 5 4 4"></path>
         </svg>
       </button>
-      <button class="tool-btn spring-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" data-tool="marker" title="Маркер" aria-label="Маркер" style="background: transparent; color: var(--text-primary);">
+      <button class="tool-btn spring-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" data-tool="marker" title="Маркер" aria-label="Маркер">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="m9 11-6 6v3h3l6-6"></path>
           <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path>
         </svg>
       </button>
-      <button class="tool-btn spring-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" data-tool="laser" title="Лазер" aria-label="Лазер" style="background: transparent; color: var(--text-primary);">
+      <button class="tool-btn spring-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" data-tool="laser" title="Лазер" aria-label="Лазер">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M15 4V2"></path>
           <path d="M15 16v-2"></path>
@@ -523,14 +455,14 @@
           <path d="M12.2 6.2 11 5"></path>
         </svg>
       </button>
-      <button class="tool-btn spring-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" data-tool="eraser" title="Ластик" aria-label="Ластик" style="background: transparent; color: var(--text-primary);">
+      <button class="tool-btn spring-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" data-tool="eraser" title="Ластик" aria-label="Ластик">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"></path>
           <path d="M22 21H7"></path>
           <path d="m5 11 9 9"></path>
         </svg>
       </button>
-      <button class="tool-btn spring-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" data-tool="rect" title="Рамка" aria-label="Рамка" style="background: transparent; color: var(--text-primary);">
+      <button class="tool-btn spring-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" data-tool="rect" title="Рамка" aria-label="Рамка">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="2"></rect>
         </svg>
@@ -594,28 +526,11 @@
 
     <div class="mb-3">
       <div class="text-[11px] uppercase tracking-wider font-semibold mb-1.5" style="color: var(--text-secondary)">Онлайн сейчас</div>
-      <div id="participants-list" class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-full text-xs font-medium border flex items-center gap-1.5" style="border-color: var(--border-subtle)">
-          <span class="w-2 h-2 rounded-full" style="background:#ffffff"></span>Участник (вы)
-        </span></div>
+      <div id="participants-list" class="flex flex-wrap gap-2"></div>
     </div>
 
     <div class="text-[11px] uppercase tracking-wider font-semibold mb-1.5" style="color: var(--text-secondary)">Кто что сделал</div>
-    <div id="activity-log-list" class="flex-1 overflow-y-auto thin-scroll space-y-1.5 text-xs">
-        <div class="px-3 py-2 rounded-xl border flex items-center justify-between gap-2" style="border-color: var(--border-subtle)">
-          <span>Участник добавил текст</span>
-          <span class="font-mono text-[10px] shrink-0" style="color: var(--text-secondary)">17:41</span>
-        </div>
-      
-        <div class="px-3 py-2 rounded-xl border flex items-center justify-between gap-2" style="border-color: var(--border-subtle)">
-          <span>Участник вошёл в комнату</span>
-          <span class="font-mono text-[10px] shrink-0" style="color: var(--text-secondary)">17:41</span>
-        </div>
-      
-        <div class="px-3 py-2 rounded-xl border flex items-center justify-between gap-2" style="border-color: var(--border-subtle)">
-          <span>Комната создана</span>
-          <span class="font-mono text-[10px] shrink-0" style="color: var(--text-secondary)">17:41</span>
-        </div>
-      </div>
+    <div id="activity-log-list" class="flex-1 overflow-y-auto thin-scroll space-y-1.5 text-xs"></div>
   </aside>
 
   <!-- МОДАЛЬНОЕ ОКНО СОЗДАНИЯ КОМНАТЫ -->
@@ -648,7 +563,7 @@
   <div id="code-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass-strong rounded-3xl w-full max-w-sm p-5 space-y-4">
       <h2 class="text-base font-bold">Вход по коду</h2>
-      <input id="join-code-input" type="text" maxlength="10" placeholder="Введите код комнаты (например TB-104)" class="w-full px-3.5 py-2.5 rounded-2xl border text-sm uppercase font-mono outline-none" style="background: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary)">
+      <input id="join-code-input" type="text" maxlength="10" placeholder="Введите код комнаты (например PUB-101)" class="w-full px-3.5 py-2.5 rounded-2xl border text-sm uppercase font-mono outline-none" style="background: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary)">
       <div class="flex justify-end gap-2">
         <button id="cancel-code-btn" class="spring-btn px-4 py-2 rounded-2xl border text-xs font-semibold" style="border-color: var(--border-subtle)">
           Отмена
@@ -662,319 +577,720 @@
 
   <script>
     // --- КОНСТАНТЫ И СОСТОЯНИЕ ---
-    const STORAGE_KEY = 'teleboard_miniapp_state_v1';
-    const CHANNEL_NAME = 'teleboard_realtime_channel_v1';
+    const STORAGE_KEY = 'teleboard_miniapp_state_v2';
+    const CHANNEL_NAME = 'teleboard_realtime_channel_v2';
+    const WS_RELAY_URL = 'wss://socketsbay.com/wss/v2/1/demo/';
     const channel = ('BroadcastChannel' in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
 
-    let state = {
-      theme: 'dark',
-      user: {
-        id: 'u_' + Math.random().toString(36).slice(2, 9),
-        name: 'Участник',
-        color: '#ffffff'
-      },
-      rooms: [
-        { id: 'r_pub_1', title: 'Общая доска', isPrivate: false, code: 'PUB-101', grid: 'dots' },
-        { id: 'r_pub_2', title: 'Идеи и заметки', isPrivate: false, code: 'PUB-202', grid: 'lines' },
-        { id: 'r_prv_1', title: 'Закрытая комната', isPrivate: true, code: 'PRV-777', grid: 'none' }
-      ],
-      roomData: {}
-    };
+    let socket = null;
+    let socketReconnectTimer = null;
+    let isSocketConnected = false;
 
-    let activeTab = 'public';
-    let currentRoomId = null;
-    let currentTool = 'select';
-    let eraserMode = 'normal'; // 'normal' | 'chunk' | 'knife'
-    let currentColor = '#ffffff';
-    let currentSize = 4;
+    const defaultRooms = [
+      { id: 'r_pub_1', name: 'Общая доска', code: 'PUB-101', isPrivate: false },
+      { id: 'r_pub_2', name: 'Идеи и заметки', code: 'PUB-202', isPrivate: false },
+      { id: 'r_priv_1', name: 'Командная комната', code: 'PRV-303', isPrivate: true }
+    ];
 
-    // Параметры карты и масштаба (расширение как на картах)
-    let boardWidth = 2400;
-    let boardHeight = 1600;
-    let viewScale = 1;
-    let viewX = 0;
-    let viewY = 0;
-
-    // Взаимодействие с холстом и текстом
-    let isDrawing = false;
-    let isPanning = false;
-    let suppressViewportPanUntil = 0;
-    let panStart = { x: 0, y: 0 };
-    let currentStroke = null;
-    let knifeStartScreen = null;
-    let knifeStartBoard = null;
-    let boardElements = [];
-    let selectedTextId = null;
-    let activeTextDrag = null;
-    let laserTrails = [];
-    let initialPinchDist = 0;
-    let initialPinchScale = 1;
-    let remoteCursors = {};
-
-    // Элементы DOM
-    const toastEl = document.getElementById('toast');
-    const lobbyScreen = document.getElementById('lobby-screen');
-    const boardScreen = document.getElementById('board-screen');
-    const viewport = document.getElementById('board-viewport');
-    const world = document.getElementById('board-world');
-    const canvas = document.getElementById('board-canvas');
-    const ctx = canvas.getContext('2d');
-    const textLayer = document.getElementById('text-layer');
-    const cursorsLayer = document.getElementById('cursors-layer');
-    const reactionsLayer = document.getElementById('reactions-layer');
-    const eraserPanel = document.getElementById('eraser-panel');
-    const eraserSizeBadge = document.getElementById('eraser-size-badge');
-    const eraserPreviewDot = document.getElementById('eraser-preview-dot');
-    const eraserSizeSlider = document.getElementById('eraser-size-slider');
-    const eraserCursor = document.getElementById('eraser-cursor');
-    const knifeOverlay = document.getElementById('knife-line-overlay');
-    const knifeCutLine = document.getElementById('knife-cut-line');
-
-    function getEraserDiameter() {
-      return Math.max(4, Math.round(currentSize * 2.4));
-    }
-
-    function syncEraserControls() {
-      if (eraserSizeSlider && Number(eraserSizeSlider.value) !== currentSize) {
-        eraserSizeSlider.value = String(currentSize);
-      }
-      document.querySelectorAll('.eraser-mode-btn').forEach(btn => {
-        const active = btn.getAttribute('data-eraser-mode') === eraserMode;
-        btn.style.background = active ? 'var(--accent)' : 'transparent';
-        btn.style.color = active ? 'var(--accent-contrast)' : 'var(--text-secondary)';
-      });
-    }
-
-    function updateEraserUI(clientX = null, clientY = null) {
-      syncEraserControls();
-      const diam = getEraserDiameter();
-      if (eraserSizeBadge) eraserSizeBadge.textContent = `${diam}px`;
-      if (eraserPreviewDot) {
-        const dotSize = Math.max(4, Math.min(20, Math.round(diam * 0.25)));
-        eraserPreviewDot.style.width = `${dotSize}px`;
-        eraserPreviewDot.style.height = `${dotSize}px`;
-      }
-
-      const isEraserActive = currentTool === 'eraser' && !!currentRoomId;
-      if (eraserPanel) {
-        eraserPanel.classList.toggle('hidden', !isEraserActive);
-      }
-
-      if (!isEraserActive) {
-        if (eraserCursor) eraserCursor.style.display = 'none';
-        if (knifeOverlay) knifeOverlay.style.display = 'none';
-        return;
-      }
-
-      if (eraserMode === 'knife') {
-        if (eraserCursor) eraserCursor.style.display = 'none';
-        if (knifeOverlay) {
-          knifeOverlay.style.display = knifeStartScreen ? 'block' : 'none';
-          if (knifeStartScreen && clientX !== null && clientY !== null) {
-            knifeCutLine.setAttribute('x1', String(knifeStartScreen.x));
-            knifeCutLine.setAttribute('y1', String(knifeStartScreen.y));
-            knifeCutLine.setAttribute('x2', String(clientX));
-            knifeCutLine.setAttribute('y2', String(clientY));
-          }
-        }
-        return;
-      }
-
-      if (knifeOverlay) knifeOverlay.style.display = 'none';
-      if (!eraserCursor) return;
-      if (clientX === null || clientY === null) {
-        eraserCursor.style.display = 'none';
-        return;
-      }
-
-      const screenDiam = Math.max(8, diam * viewScale);
-      eraserCursor.style.display = 'block';
-      eraserCursor.style.width = `${screenDiam}px`;
-      eraserCursor.style.height = `${screenDiam}px`;
-      eraserCursor.style.left = `${clientX}px`;
-      eraserCursor.style.top = `${clientY}px`;
-    }
-
-    // Геометрия для режима «По куску» и разреза «Ножиком»
-    function distToSegment(px, py, x1, y1, x2, y2) {
-      const dx = x2 - x1;
-      const dy = y2 - y1;
-      const lenSq = dx * dx + dy * dy;
-      if (lenSq === 0) return Math.hypot(px - x1, py - y1);
-      const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lenSq));
-      return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
-    }
-
-    function segmentsIntersect(ax, ay, bx, by, cx, cy, dx, dy) {
-      const ccw = (p1x, p1y, p2x, p2y, p3x, p3y) =>
-        (p3y - p1y) * (p2x - p1x) > (p2y - p1y) * (p3x - p1x);
-      return (
-        ccw(ax, ay, cx, cy, dx, dy) !== ccw(bx, by, cx, cy, dx, dy) &&
-        ccw(ax, ay, bx, by, cx, cy) !== ccw(ax, ay, bx, by, dx, dy)
-      );
-    }
-
-    function eraseWholeChunkAt(pt) {
-      const radius = Math.max(10, getEraserDiameter() * 0.65);
-      const beforeCount = boardElements.length;
-      boardElements = boardElements.filter(el => {
-        if (el.type === 'stroke') {
-          if (el.mode === 'eraser') return true;
-          const pts = el.points || [];
-          if (pts.length === 1) return Math.hypot(pts[0].x - pt.x, pts[0].y - pt.y) > radius;
-          for (let i = 0; i < pts.length - 1; i++) {
-            if (distToSegment(pt.x, pt.y, pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y) <= radius) {
-              return false;
-            }
-          }
-          return true;
-        }
-        if (el.type === 'rect' || el.type === 'image') {
-          const hit =
-            pt.x >= el.x - radius &&
-            pt.x <= el.x + el.w + radius &&
-            pt.y >= el.y - radius &&
-            pt.y <= el.y + el.h + radius;
-          return !hit;
-        }
-        if (el.type === 'text') {
-          const hit =
-            pt.x >= el.x - radius &&
-            pt.x <= el.x + 220 + radius &&
-            pt.y >= el.y - radius &&
-            pt.y <= el.y + (el.fontSize || 24) * 1.5 + radius;
-          return !hit;
-        }
-        return true;
-      });
-      if (boardElements.length !== beforeCount) {
-        if (selectedTextId && !boardElements.some(e => e.id === selectedTextId)) {
-          selectedTextId = null;
-        }
-        renderCanvas();
-        renderTextLayer();
-        return true;
-      }
-      return false;
-    }
-
-    function cutWithKnifeLine(p1, p2) {
-      const nextElements = [];
-      let changed = false;
-
-      for (const el of boardElements) {
-        if (el.type === 'stroke' && el.mode !== 'eraser' && Array.isArray(el.points) && el.points.length > 1) {
-          const pieces = [];
-          let currentPiece = [el.points[0]];
-
-          for (let i = 0; i < el.points.length - 1; i++) {
-            const a = el.points[i];
-            const b = el.points[i + 1];
-            const crosses = segmentsIntersect(p1.x, p1.y, p2.x, p2.y, a.x, a.y, b.x, b.y);
-            if (crosses) {
-              changed = true;
-              if (currentPiece.length >= 2) pieces.push(currentPiece);
-              currentPiece = [b];
-            } else {
-              currentPiece.push(b);
-            }
-          }
-          if (currentPiece.length >= 2) pieces.push(currentPiece);
-
-          if (pieces.length > 1 || (pieces.length === 1 && pieces[0].length < el.points.length)) {
-            pieces.forEach((pts, idx) => {
-              nextElements.push({
-                ...el,
-                id: `${el.id}_cut_${idx}_${Math.random().toString(36).slice(2, 5)}`,
-                points: pts
-              });
-            });
-          } else {
-            nextElements.push(el);
-          }
-        } else if ((el.type === 'rect' || el.type === 'image') && el.w > 24) {
-          const edges = [
-            [el.x, el.y, el.x + el.w, el.y],
-            [el.x + el.w, el.y, el.x + el.w, el.y + el.h],
-            [el.x + el.w, el.y + el.h, el.x, el.y + el.h],
-            [el.x, el.y + el.h, el.x, el.y]
-          ];
-          const hitsEdge = edges.some(([ex1, ey1, ex2, ey2]) =>
-            segmentsIntersect(p1.x, p1.y, p2.x, p2.y, ex1, ey1, ex2, ey2)
-          );
-          if (hitsEdge) {
-            changed = true;
-            const halfW = Math.floor(el.w / 2);
-            if (halfW >= 8) {
-              nextElements.push({ ...el, id: `${el.id}_l_${Math.random().toString(36).slice(2, 5)}`, w: halfW });
-              nextElements.push({ ...el, id: `${el.id}_r_${Math.random().toString(36).slice(2, 5)}`, x: el.x + halfW, w: el.w - halfW });
-            }
-          } else {
-            nextElements.push(el);
-          }
-        } else {
-          nextElements.push(el);
-        }
-      }
-
-      if (changed) {
-        boardElements = nextElements;
-        renderCanvas();
-        renderTextLayer();
-      }
-      return changed;
-    }
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.remove('opacity-0');
-      toastEl.classList.add('opacity-100');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => {
-        toastEl.classList.remove('opacity-100');
-        toastEl.classList.add('opacity-0');
-      }, 2000);
+    function createDefaultState() {
+      return {
+        theme: 'dark',
+        user: {
+          id: 'u_' + Math.random().toString(36).slice(2, 9),
+          name: 'Участник',
+          color: '#ffffff'
+        },
+        rooms: defaultRooms,
+        roomData: {}
+      };
     }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = {
-            ...state,
-            ...parsed,
-            user: { ...state.user, ...(parsed.user || {}) },
-            rooms: Array.isArray(parsed.rooms) && parsed.rooms.length ? parsed.rooms : state.rooms,
-            roomData: parsed.roomData || {}
-          };
-        }
-      } catch (err) {
-        console.error('Ошибка чтения состояния:', err);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...createDefaultState(),
+          ...parsed,
+          user: { ...createDefaultState().user, ...(parsed.user || {}) },
+          rooms: Array.isArray(parsed.rooms) && parsed.rooms.length ? parsed.rooms : defaultRooms,
+          roomData: parsed.roomData && typeof parsed.roomData === 'object' ? parsed.roomData : {}
+        };
+      } catch {
+        return createDefaultState();
       }
+    }
+
+    let state = loadState();
+    let activeTab = 'public';
+    let currentRoomId = null;
+    let boardWidth = 2400;
+    let boardHeight = 1600;
+    let boardElements = [];
+    let undoStack = [];
+    let activeTool = 'select';
+    let strokeColor = '#ffffff';
+    let strokeSize = 4;
+    let gridMode = 'none';
+    let eraserSize = 14;
+    let eraserMode = 'normal';
+    let selectedTextId = null;
+    let isNewRoomPrivate = false;
+
+    let scale = 0.84;
+    let panX = -180;
+    let panY = -315;
+
+    let isDrawing = false;
+    let isPanning = false;
+    let activePointerId = null;
+    let currentStroke = null;
+    let currentRect = null;
+    let laserPoints = [];
+    let panStart = { x: 0, y: 0, panX: 0, panY: 0 };
+    let remoteCursors = {};
+    let toastTimer = null;
+
+    const canvas = document.getElementById('board-canvas');
+    const ctx = canvas.getContext('2d');
+    const boardWorld = document.getElementById('board-world');
+    const boardViewport = document.getElementById('board-viewport');
+    const textLayer = document.getElementById('text-layer');
+    const cursorsLayer = document.getElementById('cursors-layer');
+    const reactionsLayer = document.getElementById('reactions-layer');
+    const eraserCursor = document.getElementById('eraser-cursor');
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function nowTime() {
+      const d = new Date();
+      return d.toTimeString().slice(0, 5);
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        console.error('Ошибка сохранения состояния:', err);
-      }
+      } catch {}
     }
 
     function ensureRoomData(roomId) {
       if (!state.roomData[roomId]) {
         state.roomData[roomId] = {
           elements: [],
-          logs: [{ id: Date.now(), text: 'Комната создана', time: nowTime() }],
-          bounds: { width: 2400, height: 1600 }
+          bounds: { width: 2400, height: 1600 },
+          logs: [
+            { id: 'init_' + Date.now(), text: 'Комната создана', time: nowTime() }
+          ]
         };
       }
       return state.roomData[roomId];
     }
 
-    function nowTime() {
-      return new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    function syncRoomSnapshot() {
+      if (!currentRoomId) return;
+      const rd = ensureRoomData(currentRoomId);
+      rd.elements = JSON.parse(JSON.stringify(boardElements));
+      rd.bounds = { width: boardWidth, height: boardHeight };
+      saveState();
+      renderLobby();
+      broadcast({ type: 'room_sync', roomId: currentRoomId, roomData: rd });
+    }
+
+    function pushUndo() {
+      undoStack.push(JSON.stringify({ elements: boardElements, width: boardWidth, height: boardHeight }));
+      if (undoStack.length > 30) undoStack.shift();
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const label = document.getElementById('theme-label-lobby');
+      if (label) label.textContent = state.theme === 'dark' ? 'Тёмная' : 'Светлая';
+      saveState();
+      renderCanvas();
+    }
+
+    function applyBoardSize() {
+      canvas.width = boardWidth;
+      canvas.height = boardHeight;
+      boardWorld.style.width = boardWidth + 'px';
+      boardWorld.style.height = boardHeight + 'px';
+      const dimLabel = document.getElementById('board-dimensions-label');
+      if (dimLabel) dimLabel.textContent = `${boardWidth}×${boardHeight}`;
+    }
+
+    function updateTransform() {
+      boardWorld.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      const zoomLabel = document.getElementById('zoom-percent-label');
+      if (zoomLabel) zoomLabel.textContent = Math.round(scale * 100) + '%';
+    }
+
+    function resetViewToCenter() {
+      const vw = boardViewport.clientWidth || window.innerWidth;
+      const vh = boardViewport.clientHeight || window.innerHeight;
+      scale = Math.min(1, Math.max(0.35, Math.min((vw - 32) / boardWidth, (vh - 140) / boardHeight)));
+      panX = (vw - boardWidth * scale) / 2;
+      panY = (vh - boardHeight * scale) / 2;
+      updateTransform();
+    }
+
+    function setZoom(nextScale, anchorClientX, anchorClientY) {
+      const clamped = Math.min(3, Math.max(0.25, nextScale));
+      const rect = boardViewport.getBoundingClientRect();
+      const cx = typeof anchorClientX === 'number' ? anchorClientX - rect.left : rect.width / 2;
+      const cy = typeof anchorClientY === 'number' ? anchorClientY - rect.top : rect.height / 2;
+      const worldX = (cx - panX) / scale;
+      const worldY = (cy - panY) / scale;
+      scale = clamped;
+      panX = cx - worldX * scale;
+      panY = cy - worldY * scale;
+      updateTransform();
+    }
+
+    function clientToWorld(clientX, clientY) {
+      const rect = boardViewport.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left - panX) / scale,
+        y: (clientY - rect.top - panY) / scale
+      };
+    }
+
+    function setActiveTool(tool) {
+      activeTool = tool;
+      document.querySelectorAll('.tool-btn').forEach((btn) => {
+        const isActive = btn.dataset.tool === tool;
+        btn.style.background = isActive ? 'var(--accent)' : 'transparent';
+        btn.style.color = isActive ? 'var(--accent-contrast)' : 'var(--text-primary)';
+      });
+
+      const eraserPanel = document.getElementById('eraser-panel');
+      if (eraserPanel) {
+        eraserPanel.classList.toggle('hidden', tool !== 'eraser');
+      }
+      if (tool !== 'eraser') {
+        eraserCursor.style.display = 'none';
+      }
+    }
+
+    function updateStylePopoverUI() {
+      const sizeVal = document.getElementById('stroke-size-val');
+      const sizeInput = document.getElementById('stroke-size-input');
+      const customColor = document.getElementById('custom-color-input');
+      if (sizeVal) sizeVal.textContent = strokeSize + 'px';
+      if (sizeInput) sizeInput.value = strokeSize;
+      if (customColor) customColor.value = strokeColor;
+
+      document.querySelectorAll('.grid-mode-btn').forEach((btn) => {
+        const active = btn.dataset.grid === gridMode;
+        btn.style.background = active ? 'var(--accent)' : 'transparent';
+        btn.style.color = active ? 'var(--accent-contrast)' : 'var(--text-primary)';
+      });
+    }
+
+    function updateEraserUI() {
+      const badge = document.getElementById('eraser-size-badge');
+      const slider = document.getElementById('eraser-size-slider');
+      const dot = document.getElementById('eraser-preview-dot');
+      if (badge) badge.textContent = eraserSize + 'px';
+      if (slider) slider.value = eraserSize;
+      if (dot) {
+        const px = Math.max(4, Math.min(20, Math.round(eraserSize / 2.5)));
+        dot.style.width = px + 'px';
+        dot.style.height = px + 'px';
+      }
+      document.querySelectorAll('.eraser-mode-btn').forEach((btn) => {
+        const active = btn.dataset.eraserMode === eraserMode;
+        btn.style.background = active ? 'var(--accent)' : 'transparent';
+        btn.style.color = active ? 'var(--accent-contrast)' : 'var(--text-primary)';
+      });
+    }
+
+    function drawGrid() {
+      const styles = getComputedStyle(document.documentElement);
+      const gridColor = styles.getPropertyValue('--board-grid').trim() || 'rgba(255,255,255,0.08)';
+      const step = 32;
+      ctx.save();
+      ctx.strokeStyle = gridColor;
+      ctx.fillStyle = gridColor;
+
+      if (gridMode === 'lines') {
+        ctx.lineWidth = 1;
+        for (let x = step; x < boardWidth; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, boardHeight);
+          ctx.stroke();
+        }
+        for (let y = step; y < boardHeight; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(boardWidth, y);
+          ctx.stroke();
+        }
+      } else if (gridMode === 'dots') {
+        for (let x = step; x < boardWidth; x += step) {
+          for (let y = step; y < boardHeight; y += step) {
+            ctx.beginPath();
+            ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawStrokeItem(item) {
+      if (!Array.isArray(item.points) || item.points.length === 0) return;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = item.color || '#ffffff';
+      ctx.lineWidth = item.size || 4;
+      ctx.globalAlpha = item.tool === 'marker' ? 0.36 : 1;
+
+      if (item.points.length === 1) {
+        ctx.fillStyle = item.color || '#ffffff';
+        ctx.beginPath();
+        ctx.arc(item.points[0].x, item.points[0].y, (item.size || 4) / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(item.points[0].x, item.points[0].y);
+        for (let i = 1; i < item.points.length; i++) {
+          ctx.lineTo(item.points[i].x, item.points[i].y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawRectItem(item) {
+      ctx.save();
+      ctx.strokeStyle = item.color || '#ffffff';
+      ctx.lineWidth = item.size || 3;
+      ctx.strokeRect(item.x, item.y, item.w, item.h);
+      ctx.restore();
+    }
+
+    function drawImageItem(item) {
+      if (!item._img) {
+        const img = new Image();
+        img.onload = () => renderCanvas();
+        img.src = item.src;
+        item._img = img;
+      }
+      if (item._img.complete && item._img.naturalWidth > 0) {
+        ctx.save();
+        ctx.drawImage(item._img, item.x, item.y, item.w, item.h);
+        ctx.restore();
+      }
+    }
+
+    function renderCanvas() {
+      const styles = getComputedStyle(document.documentElement);
+      const bg = styles.getPropertyValue('--board-bg').trim() || '#111114';
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, boardWidth, boardHeight);
+      ctx.restore();
+
+      drawGrid();
+
+      for (const el of boardElements) {
+        if (el.type === 'stroke') drawStrokeItem(el);
+        else if (el.type === 'rect') drawRectItem(el);
+        else if (el.type === 'image') drawImageItem(el);
+      }
+
+      if (currentStroke) drawStrokeItem(currentStroke);
+      if (currentRect) drawRectItem(currentRect);
+
+      if (laserPoints.length > 1) {
+        ctx.save();
+        ctx.strokeStyle = '#ff2a55';
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(laserPoints[0].x, laserPoints[0].y);
+        for (let i = 1; i < laserPoints.length; i++) {
+          ctx.lineTo(laserPoints[i].x, laserPoints[i].y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function renderTextLayer() {
+      textLayer.innerHTML = '';
+      const texts = boardElements.filter((el) => el.type === 'text');
+
+      texts.forEach((item) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'text-item-wrap' + (item.id === selectedTextId ? ' selected' : '');
+        wrap.style.left = item.x + 'px';
+        wrap.style.top = item.y + 'px';
+
+        const box = document.createElement('div');
+        box.className = 'text-item-box';
+        box.textContent = item.text || 'Текст';
+        box.style.color = item.color || strokeColor;
+        box.style.fontSize = (item.fontSize || 20) + 'px';
+        box.style.fontFamily = item.fontFamily || "'Inter', sans-serif";
+
+        box.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedTextId = item.id;
+          renderTextLayer();
+        });
+
+        box.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          box.contentEditable = 'true';
+          box.focus();
+        });
+
+        box.addEventListener('blur', () => {
+          box.contentEditable = 'false';
+          const nextText = box.textContent;
+          if (nextText !== item.text) {
+            pushUndo();
+            item.text = nextText;
+            syncRoomSnapshot();
+          }
+        });
+
+        // Перетаскивание текстового блока
+        let dragStart = null;
+        box.addEventListener('pointerdown', (e) => {
+          if (box.isContentEditable) return;
+          e.stopPropagation();
+          selectedTextId = item.id;
+          dragStart = { clientX: e.clientX, clientY: e.clientY, origX: item.x, origY: item.y, moved: false };
+          box.setPointerCapture(e.pointerId);
+        });
+
+        box.addEventListener('pointermove', (e) => {
+          if (!dragStart) return;
+          const dx = (e.clientX - dragStart.clientX) / scale;
+          const dy = (e.clientY - dragStart.clientY) / scale;
+          if (Math.hypot(dx, dy) > 3) dragStart.moved = true;
+          if (dragStart.moved) {
+            item.x = dragStart.origX + dx;
+            item.y = dragStart.origY + dy;
+            wrap.style.left = item.x + 'px';
+            wrap.style.top = item.y + 'px';
+          }
+        });
+
+        box.addEventListener('pointerup', () => {
+          if (!dragStart) return;
+          const wasMoved = dragStart.moved;
+          dragStart = null;
+          if (wasMoved) {
+            pushUndo();
+            syncRoomSnapshot();
+          } else {
+            renderTextLayer();
+          }
+        });
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'text-side-toolbar glass-strong';
+        toolbar.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <button type="button" class="edit-tx-btn spring-btn px-2 py-1 rounded-lg text-[11px] font-semibold" style="background: var(--accent); color: var(--accent-contrast)">Править</button>
+            <button type="button" class="del-tx-btn spring-btn px-2 py-1 rounded-lg text-[11px] font-semibold border" style="border-color: var(--border-subtle)">Удалить</button>
+          </div>
+          <select class="tx-font-select w-full px-2 py-1 rounded-lg text-xs border outline-none" style="background: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary)">
+            <option value="'Inter', sans-serif">Inter (обычный)</option>
+            <option value="'Playfair Display', serif">Playfair (заголовок)</option>
+            <option value="'JetBrains Mono', monospace">Mono (код)</option>
+          </select>
+          <div class="flex items-center gap-2">
+            <input type="range" min="12" max="96" value="${item.fontSize || 20}" class="tx-size-range flex-1 accent-current">
+            <span class="tx-size-val text-[11px] font-mono w-10 text-right">${item.fontSize || 20}px</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px]" style="color: var(--text-secondary)">Цвет</span>
+            <input type="color" value="${item.color || '#ffffff'}" class="tx-color-input w-7 h-6 rounded border-0 bg-transparent cursor-pointer">
+          </div>
+        `;
+
+        toolbar.querySelector('.edit-tx-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          box.contentEditable = 'true';
+          box.focus();
+        });
+
+        toolbar.querySelector('.del-tx-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          pushUndo();
+          boardElements = boardElements.filter((el) => el.id !== item.id);
+          selectedTextId = null;
+          renderTextLayer();
+          syncRoomSnapshot();
+        });
+
+        const fontSelect = toolbar.querySelector('.tx-font-select');
+        fontSelect.value = item.fontFamily || "'Inter', sans-serif";
+        fontSelect.addEventListener('change', (e) => {
+          pushUndo();
+          item.fontFamily = e.target.value;
+          box.style.fontFamily = item.fontFamily;
+          syncRoomSnapshot();
+        });
+
+        const sizeRange = toolbar.querySelector('.tx-size-range');
+        const sizeVal = toolbar.querySelector('.tx-size-val');
+        sizeRange.addEventListener('input', (e) => {
+          const val = Number(e.target.value);
+          item.fontSize = val;
+          box.style.fontSize = val + 'px';
+          sizeVal.textContent = val + 'px';
+        });
+        sizeRange.addEventListener('change', () => {
+          pushUndo();
+          syncRoomSnapshot();
+        });
+
+        const colorInput = toolbar.querySelector('.tx-color-input');
+        colorInput.addEventListener('input', (e) => {
+          item.color = e.target.value;
+          box.style.color = item.color;
+        });
+        colorInput.addEventListener('change', () => {
+          pushUndo();
+          syncRoomSnapshot();
+        });
+
+        wrap.appendChild(box);
+        wrap.appendChild(toolbar);
+        textLayer.appendChild(wrap);
+      });
+    }
+
+    function addTextAtCenter() {
+      if (!currentRoomId) return;
+      pushUndo();
+      const id = 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+      const newText = {
+        id,
+        type: 'text',
+        text: 'Новый текст',
+        x: Math.round(boardWidth / 2 - 60),
+        y: Math.round(boardHeight / 2 - 20),
+        color: strokeColor,
+        fontSize: 22,
+        fontFamily: "'Inter', sans-serif"
+      };
+      boardElements.push(newText);
+      selectedTextId = id;
+      renderTextLayer();
+      syncRoomSnapshot();
+      logAction('добавил текст');
+    }
+
+    function eraseAtPoint(wx, wy) {
+      const radius = eraserSize / 2;
+      let changed = false;
+
+      if (eraserMode === 'chunk') {
+        const beforeLen = boardElements.length;
+        boardElements = boardElements.filter((el) => {
+          if (el.type === 'stroke') {
+            return !el.points.some((p) => Math.hypot(p.x - wx, p.y - wy) <= radius + (el.size || 4) / 2);
+          }
+          if (el.type === 'rect') {
+            const inside = wx >= el.x - radius && wx <= el.x + el.w + radius && wy >= el.y - radius && wy <= el.y + el.h + radius;
+            return !inside;
+          }
+          if (el.type === 'image') {
+            const inside = wx >= el.x - radius && wx <= el.x + el.w + radius && wy >= el.y - radius && wy <= el.y + el.h + radius;
+            return !inside;
+          }
+          return true;
+        });
+        changed = boardElements.length !== beforeLen;
+      } else {
+        const nextElements = [];
+        for (const el of boardElements) {
+          if (el.type === 'stroke') {
+            const segments = [];
+            let currentSeg = [];
+            for (const p of el.points) {
+              if (Math.hypot(p.x - wx, p.y - wy) <= radius) {
+                changed = true;
+                if (currentSeg.length > 0) {
+                  segments.push(currentSeg);
+                  currentSeg = [];
+                }
+              } else {
+                currentSeg.push(p);
+              }
+            }
+            if (currentSeg.length > 0) segments.push(currentSeg);
+            if (segments.length === 1 && segments[0].length === el.points.length) {
+              nextElements.push(el);
+            } else {
+              segments.forEach((pts, idx) => {
+                nextElements.push({
+                  ...el,
+                  id: el.id + '_s' + idx + '_' + Math.random().toString(36).slice(2, 4),
+                  points: pts
+                });
+              });
+            }
+          } else {
+            nextElements.push(el);
+          }
+        }
+        boardElements = nextElements;
+      }
+
+      if (changed) {
+        renderCanvas();
+      }
+      return changed;
+    }
+
+    function spawnReaction(emoji, x, y) {
+      const el = document.createElement('div');
+      el.className = 'floating-reaction';
+      el.textContent = emoji;
+      el.style.left = (typeof x === 'number' ? x : boardWidth / 2) + 'px';
+      el.style.top = (typeof y === 'number' ? y : boardHeight / 2) + 'px';
+      reactionsLayer.appendChild(el);
+      setTimeout(() => el.remove(), 1700);
+    }
+
+    function renderRemoteCursors() {
+      const now = Date.now();
+      cursorsLayer.innerHTML = '';
+      let onlineCount = 1;
+
+      Object.entries(remoteCursors).forEach(([id, cur]) => {
+        if (now - cur.lastSeen > 8000) {
+          delete remoteCursors[id];
+          return;
+        }
+        onlineCount++;
+        const node = document.createElement('div');
+        node.className = 'remote-cursor';
+        node.style.left = cur.x + 'px';
+        node.style.top = cur.y + 'px';
+        node.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M1.5 1.5L13.5 6.5L7.5 8.5L5.5 14.5L1.5 1.5Z" fill="${cur.color || '#ffffff'}" stroke="#070708" stroke-width="1"/>
+          </svg>
+          <div class="remote-cursor-badge">${cur.name || 'Участник'}</div>
+        `;
+        cursorsLayer.appendChild(node);
+      });
+
+      const badge = document.getElementById('online-count-badge');
+      if (badge) badge.textContent = String(onlineCount);
+    }
+
+    function renderLobby() {
+      const list = document.getElementById('rooms-list');
+      if (!list) return;
+      const query = (document.getElementById('room-search-input')?.value || '').trim().toLowerCase();
+      const wantPrivate = activeTab === 'private';
+
+      const filtered = state.rooms.filter((r) => {
+        if (Boolean(r.isPrivate) !== wantPrivate) return false;
+        if (!query) return true;
+        return r.name.toLowerCase().includes(query) || r.code.toLowerCase().includes(query);
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="glass rounded-2xl p-5 text-center text-xs" style="color: var(--text-secondary)">Комнат пока нет. Создайте новую или войдите по коду.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((room) => {
+        const count = (state.roomData[room.id]?.elements || []).length;
+        return `
+          <div class="glass rounded-2xl p-4 flex items-center justify-between gap-3 spring-btn cursor-pointer" data-enter-room="${room.id}">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-sm truncate">${room.name}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full border font-mono" style="border-color: var(--border-subtle); color: var(--text-secondary)">
+                  ${room.isPrivate ? 'ПРИВ' : 'ПУБЛ'}
+                </span>
+              </div>
+              <div class="text-xs mt-1 font-mono" style="color: var(--text-secondary)">
+                Код: ${room.code} • Объектов: ${count}
+              </div>
+            </div>
+            <button type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0" style="background: var(--accent); color: var(--accent-contrast)">
+              Войти
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-enter-room]').forEach((card) => {
+        card.addEventListener('click', () => {
+          enterRoom(card.dataset.enterRoom);
+        });
+      });
+    }
+
+    function renderSheet() {
+      if (!currentRoomId) return;
+      const room = state.rooms.find((r) => r.id === currentRoomId);
+      const rd = ensureRoomData(currentRoomId);
+      const codeEl = document.getElementById('sheet-room-code');
+      if (codeEl && room) codeEl.textContent = room.code;
+
+      const participantsEl = document.getElementById('participants-list');
+      if (participantsEl) {
+        const items = [`
+          <span class="px-2.5 py-1 rounded-full text-xs font-medium border flex items-center gap-1.5" style="border-color: var(--border-subtle)">
+            <span class="w-2 h-2 rounded-full" style="background:${state.user.color}"></span>${state.user.name} (вы)
+          </span>
+        `];
+        Object.values(remoteCursors).forEach((c) => {
+          items.push(`
+            <span class="px-2.5 py-1 rounded-full text-xs font-medium border flex items-center gap-1.5" style="border-color: var(--border-subtle)">
+              <span class="w-2 h-2 rounded-full" style="background:${c.color || '#ffffff'}"></span>${c.name || 'Участник'}
+            </span>
+          `);
+        });
+        participantsEl.innerHTML = items.join('');
+      }
+
+      const logEl = document.getElementById('activity-log-list');
+      if (logEl) {
+        logEl.innerHTML = (rd.logs || []).map((l) => `
+          <div class="px-3 py-2 rounded-xl border flex items-center justify-between gap-2" style="border-color: var(--border-subtle)">
+            <span>${l.text}</span>
+            <span class="font-mono text-[10px] shrink-0" style="color: var(--text-secondary)">${l.time}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openActivitySheet() {
+      renderSheet();
+      document.getElementById('activity-sheet')?.classList.remove('closed');
+    }
+
+    function closeActivitySheet() {
+      document.getElementById('activity-sheet')?.classList.add('closed');
     }
 
     function logAction(actionText) {
@@ -991,1009 +1307,348 @@
       broadcast({ type: 'room_sync', roomId: currentRoomId, roomData: rd });
     }
 
-    function broadcast(payload) {
-      if (!channel) return;
-      try {
-        channel.postMessage({ ...payload, senderId: state.user.id, senderName: state.user.name, senderColor: state.user.color });
-      } catch {}
-    }
-
-    // --- ТЕМА ---
-    function applyTheme(theme) {
-      state.theme = theme;
-      document.documentElement.setAttribute('data-theme', theme);
-      const label = theme === 'dark' ? 'Тёмная' : 'Светлая';
-      document.getElementById('theme-label-lobby').textContent = label;
-      saveState();
-      if (currentRoomId) renderCanvas();
-    }
-
-    // --- ЛОББИ ---
-    function renderLobby() {
-      document.getElementById('user-name-input').value = state.user.name;
-      document.getElementById('user-color-input').value = state.user.color;
-
-      const pubBtn = document.getElementById('tab-public');
-      const prvBtn = document.getElementById('tab-private');
-      if (activeTab === 'public') {
-        pubBtn.style.background = 'var(--accent)';
-        pubBtn.style.color = 'var(--accent-contrast)';
-        prvBtn.style.background = 'transparent';
-        prvBtn.style.color = 'var(--text-secondary)';
+    function updateSyncStatusBadge() {
+      const lobbyBadge = document.getElementById('sync-status-lobby');
+      if (!lobbyBadge) return;
+      if (isSocketConnected) {
+        lobbyBadge.textContent = 'Онлайн-синхронизация активна';
       } else {
-        prvBtn.style.background = 'var(--accent)';
-        prvBtn.style.color = 'var(--accent-contrast)';
-        pubBtn.style.background = 'transparent';
-        pubBtn.style.color = 'var(--text-secondary)';
+        lobbyBadge.textContent = 'Локальный режим / переподключение';
+      }
+    }
+
+    function handleIncomingRealtimeMessage(data) {
+      if (!data || !data.senderId || data.senderId === state.user.id) return;
+
+      if (data.type === 'rooms_update' && Array.isArray(data.rooms)) {
+        state.rooms = data.rooms;
+        saveState();
+        if (!currentRoomId) renderLobby();
       }
 
-      const query = (document.getElementById('room-search-input').value || '').trim().toLowerCase();
-      const filtered = state.rooms.filter(r => {
-        const matchesTab = activeTab === 'private' ? !!r.isPrivate : !r.isPrivate;
-        const matchesQuery = !query || r.title.toLowerCase().includes(query) || r.code.toLowerCase().includes(query);
-        return matchesTab && matchesQuery;
-      });
+      if (data.roomId && data.roomId === currentRoomId) {
+        if (data.type === 'cursor') {
+          remoteCursors[data.senderId] = {
+            x: data.x,
+            y: data.y,
+            name: data.senderName,
+            color: data.senderColor,
+            lastSeen: Date.now()
+          };
+          renderRemoteCursors();
+        } else if (data.type === 'reaction') {
+          spawnReaction(data.emoji, data.x, data.y);
+        } else if (data.type === 'room_request') {
+          const rd = ensureRoomData(currentRoomId);
+          rd.elements = JSON.parse(JSON.stringify(boardElements));
+          rd.bounds = { width: boardWidth, height: boardHeight };
+          broadcast({ type: 'room_state', roomId: currentRoomId, roomData: rd });
+        } else if ((data.type === 'room_sync' || data.type === 'room_state') && data.roomData) {
+          const incoming = data.roomData;
+          state.roomData[currentRoomId] = incoming;
+          saveState();
+          if (incoming.bounds?.width && incoming.bounds?.height) {
+            boardWidth = incoming.bounds.width;
+            boardHeight = incoming.bounds.height;
+            applyBoardSize();
+            updateTransform();
+          }
+          boardElements = JSON.parse(JSON.stringify(incoming.elements || []));
+          renderCanvas();
+          renderTextLayer();
+          renderSheet();
+        }
+      }
+    }
 
-      const listEl = document.getElementById('rooms-list');
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="glass rounded-2xl p-6 text-center text-xs" style="color: var(--text-secondary)">Комнат не найдено</div>`;
+    function connectRealtimeSocket() {
+      if (!('WebSocket' in window)) {
+        updateSyncStatusBadge();
         return;
       }
+      try {
+        if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) {
+          return;
+        }
+        const ws = new WebSocket(WS_RELAY_URL);
+        socket = ws;
 
-      listEl.innerHTML = filtered.map(room => {
-        const rd = ensureRoomData(room.id);
-        return `
-          <div class="glass rounded-2xl p-4 flex items-center justify-between gap-3 spring-btn cursor-pointer" data-enter-room="${room.id}">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="font-semibold text-sm truncate">${escapeHtml(room.title)}</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full border font-mono" style="border-color: var(--border-subtle); color: var(--text-secondary)">
-                  ${room.isPrivate ? 'ПРИВАТ' : 'ПУБЛ'}
-                </span>
-              </div>
-              <div class="text-xs mt-1 font-mono" style="color: var(--text-secondary)">
-                Код: ${room.code} • Объектов: ${rd.elements.length}
-              </div>
-            </div>
-            <button class="px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0" style="background: var(--accent); color: var(--accent-contrast)">
-              Войти
-            </button>
-          </div>
-        `;
-      }).join('');
+        ws.onopen = () => {
+          isSocketConnected = true;
+          updateSyncStatusBadge();
+          if (currentRoomId) {
+            broadcast({ type: 'room_request', roomId: currentRoomId });
+          }
+        };
 
-      listEl.querySelectorAll('[data-enter-room]').forEach(el => {
-        el.addEventListener('click', () => enterRoom(el.getAttribute('data-enter-room')));
-      });
+        ws.onmessage = (event) => {
+          try {
+            const parsed = JSON.parse(event.data);
+            handleIncomingRealtimeMessage(parsed);
+          } catch {}
+        };
+
+        ws.onclose = () => {
+          isSocketConnected = false;
+          updateSyncStatusBadge();
+          clearTimeout(socketReconnectTimer);
+          socketReconnectTimer = setTimeout(connectRealtimeSocket, 2500);
+        };
+
+        ws.onerror = () => {
+          isSocketConnected = false;
+          updateSyncStatusBadge();
+        };
+      } catch {
+        isSocketConnected = false;
+        updateSyncStatusBadge();
+      }
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    function broadcast(payload) {
+      const message = {
+        ...payload,
+        senderId: state.user.id,
+        senderName: state.user.name,
+        senderColor: state.user.color
+      };
+
+      if (channel) {
+        try {
+          channel.postMessage(message);
+        } catch {}
+      }
+
+      if (socket && socket.readyState === WebSocket.OPEN) {
+        try {
+          socket.send(JSON.stringify(message));
+        } catch {}
+      }
     }
 
-    // --- ВХОД В КОМНАТУ И РАСШИРЕНИЕ КАРТЫ ---
     function enterRoom(roomId) {
-      const room = state.rooms.find(r => r.id === roomId);
+      const room = state.rooms.find((r) => r.id === roomId);
       if (!room) return;
-
       currentRoomId = room.id;
       const rd = ensureRoomData(room.id);
-      boardElements = JSON.parse(JSON.stringify(rd.elements || []));
-      selectedTextId = null;
-      activeTextDrag = null;
       boardWidth = rd.bounds?.width || 2400;
       boardHeight = rd.bounds?.height || 1600;
-      remoteCursors = {};
-
-      lobbyScreen.classList.add('hidden');
-      boardScreen.classList.remove('hidden');
-      document.getElementById('current-room-title').textContent = room.title;
-      document.getElementById('current-room-badge').textContent = room.isPrivate ? 'PRV' : 'PUB';
-      document.getElementById('sheet-room-code').textContent = room.code;
-
-      setTool('select');
+      boardElements = JSON.parse(JSON.stringify(rd.elements || []));
+      undoStack = [];
+      selectedTextId = null;
+      document.getElementById('lobby-screen').classList.add('hidden');
+      document.getElementById('board-screen').classList.remove('hidden');
+      document.getElementById('current-room-title').textContent = room.name;
+      document.getElementById('current-room-badge').textContent = room.isPrivate ? 'PRIV' : 'PUB';
       applyBoardSize();
-      centerView();
+      resetViewToCenter();
       renderCanvas();
       renderTextLayer();
       renderSheet();
+      broadcast({ type: 'room_request', roomId: room.id });
       logAction('вошёл в комнату');
     }
 
-    function applyBoardSize() {
-      canvas.width = boardWidth;
-      canvas.height = boardHeight;
-      world.style.width = `${boardWidth}px`;
-      world.style.height = `${boardHeight}px`;
-      document.getElementById('board-dimensions-label').textContent = `${Math.round(boardWidth)}×${Math.round(boardHeight)}`;
-    }
-
-    // Расширение доски как на картах при приближении/отдалении или добавлении объектов
-    function expandBoardLikeMap(targetX, targetY) {
-      let expanded = false;
-      const margin = 450;
-      if (targetX + margin > boardWidth) {
-        boardWidth = Math.min(6000, Math.ceil((targetX + margin) / 200) * 200);
-        expanded = true;
-      }
-      if (targetY + margin > boardHeight) {
-        boardHeight = Math.min(6000, Math.ceil((targetY + margin) / 200) * 200);
-        expanded = true;
-      }
-      if (expanded) {
-        applyBoardSize();
-        const rd = ensureRoomData(currentRoomId);
-        rd.bounds = { width: boardWidth, height: boardHeight };
-        saveState();
-        renderCanvas();
-      }
-    }
-
-    function updateTransform() {
-      world.style.transform = `translate(${viewX}px, ${viewY}px) scale(${viewScale})`;
-      document.getElementById('zoom-percent-label').textContent = `${Math.round(viewScale * 100)}%`;
-      // При отдалении доска плавно расширяет границы вокруг области просмотра
-      const visibleRight = (-viewX + window.innerWidth) / viewScale;
-      const visibleBottom = (-viewY + window.innerHeight) / viewScale;
-      if (visibleRight > boardWidth - 200 || visibleBottom > boardHeight - 200) {
-        expandBoardLikeMap(visibleRight, visibleBottom);
-      }
-    }
-
-    function centerView() {
-      viewScale = Math.min(1, Math.max(0.45, Math.min(window.innerWidth / 1200, window.innerHeight / 850)));
-      // Центрируем вид ровно на середине доски
-      const centerBoardX = boardWidth / 2;
-      const centerBoardY = boardHeight / 2;
-      viewX = window.innerWidth / 2 - centerBoardX * viewScale;
-      viewY = window.innerHeight / 2 - centerBoardY * viewScale;
-      updateTransform();
-    }
-
-    function zoomAt(factor, clientX = window.innerWidth / 2, clientY = window.innerHeight / 2) {
-      const nextScale = Math.min(3, Math.max(0.25, viewScale * factor));
-      const worldX = (clientX - viewX) / viewScale;
-      const worldY = (clientY - viewY) / viewScale;
-      viewScale = nextScale;
-      viewX = clientX - worldX * viewScale;
-      viewY = clientY - worldY * viewScale;
-      updateTransform();
-    }
-
-    function screenToBoard(clientX, clientY) {
-      return {
-        x: (clientX - viewX) / viewScale,
-        y: (clientY - viewY) / viewScale
-      };
-    }
-
-    // --- ИНСТРУМЕНТЫ ---
-    function setTool(tool) {
-      currentTool = tool;
-      document.querySelectorAll('.tool-btn').forEach(btn => {
-        const active = btn.getAttribute('data-tool') === tool;
-        btn.style.background = active ? 'var(--accent)' : 'transparent';
-        btn.style.color = active ? 'var(--accent-contrast)' : 'var(--text-primary)';
-      });
-      updateEraserUI();
-    }
-
-    function saveRoomElements() {
+    function leaveCurrentRoom() {
       if (!currentRoomId) return;
-      const rd = ensureRoomData(currentRoomId);
-      rd.elements = JSON.parse(JSON.stringify(boardElements));
-      rd.bounds = { width: boardWidth, height: boardHeight };
-      saveState();
-      broadcast({ type: 'room_sync', roomId: currentRoomId, roomData: rd });
+      logAction('вышел из комнаты');
+      currentRoomId = null;
+      remoteCursors = {};
+      renderRemoteCursors();
+      closeActivitySheet();
+      document.getElementById('board-screen').classList.add('hidden');
+      document.getElementById('lobby-screen').classList.remove('hidden');
+      renderLobby();
     }
 
-    // --- ОТРИСОВКА ХОЛСТА ---
-    function renderCanvas() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const room = state.rooms.find(r => r.id === currentRoomId);
-      const gridType = room?.grid || 'none';
+    function bindEvents() {
+      const toggleTheme = () => applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      document.getElementById('theme-toggle-lobby')?.addEventListener('click', toggleTheme);
+      document.getElementById('theme-toggle-board')?.addEventListener('click', toggleTheme);
 
-      const styles = getComputedStyle(document.documentElement);
-      const boardBg = styles.getPropertyValue('--board-bg').trim();
-      const gridColor = styles.getPropertyValue('--board-grid').trim();
-
-      ctx.fillStyle = boardBg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      if (gridType === 'dots') {
-        ctx.fillStyle = gridColor;
-        const step = 32;
-        for (let x = step; x < canvas.width; x += step) {
-          for (let y = step; y < canvas.height; y += step) {
-            ctx.beginPath();
-            ctx.arc(x, y, 1.4, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      } else if (gridType === 'lines') {
-        ctx.strokeStyle = gridColor;
-        ctx.lineWidth = 1;
-        const step = 40;
-        ctx.beginPath();
-        for (let x = step; x < canvas.width; x += step) {
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, canvas.height);
-        }
-        for (let y = step; y < canvas.height; y += step) {
-          ctx.moveTo(0, y);
-          ctx.lineTo(canvas.width, y);
-        }
-        ctx.stroke();
-      }
-
-      for (const el of boardElements) {
-        if (el.type === 'stroke') {
-          drawStroke(ctx, el);
-        } else if (el.type === 'rect') {
-          ctx.save();
-          ctx.strokeStyle = el.color;
-          ctx.lineWidth = el.size;
-          ctx.strokeRect(el.x, el.y, el.w, el.h);
-          ctx.restore();
-        } else if (el.type === 'image' && el._imgObj) {
-          ctx.drawImage(el._imgObj, el.x, el.y, el.w, el.h);
-        } else if (el.type === 'image' && el.src) {
-          const img = new Image();
-          img.onload = () => {
-            el._imgObj = img;
-            renderCanvas();
-          };
-          img.src = el.src;
-        }
-      }
-
-      if (currentStroke) {
-        if (currentStroke.type === 'stroke') drawStroke(ctx, currentStroke);
-        if (currentStroke.type === 'rect') {
-          ctx.save();
-          ctx.strokeStyle = currentStroke.color;
-          ctx.lineWidth = currentStroke.size;
-          ctx.strokeRect(currentStroke.x, currentStroke.y, currentStroke.w, currentStroke.h);
-          ctx.restore();
-        }
-      }
-
-      // Лазерные следы (не сохраняются постоянно, плавно затухают)
-      const now = Date.now();
-      laserTrails = laserTrails.filter(t => now - t.time < 1200);
-      for (const trail of laserTrails) {
-        const alpha = Math.max(0, 1 - (now - trail.time) / 1200);
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.strokeStyle = trail.color;
-        ctx.lineWidth = trail.size;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        trail.points.forEach((pt, idx) => {
-          if (idx === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
+      const nameInput = document.getElementById('user-name-input');
+      const colorInput = document.getElementById('user-color-input');
+      if (nameInput) {
+        nameInput.value = state.user.name;
+        nameInput.addEventListener('input', (e) => {
+          state.user.name = e.target.value.trim() || 'Участник';
+          saveState();
+          renderSheet();
         });
-        ctx.stroke();
-        ctx.restore();
       }
-    }
-
-    function drawStroke(targetCtx, st) {
-      if (!st.points || !st.points.length) return;
-      targetCtx.save();
-      targetCtx.lineCap = 'round';
-      targetCtx.lineJoin = 'round';
-      if (st.mode === 'eraser') {
-        targetCtx.globalCompositeOperation = 'destination-out';
-        targetCtx.strokeStyle = 'rgba(0,0,0,1)';
-        targetCtx.lineWidth = st.size * 2.4;
-      } else if (st.mode === 'marker') {
-        targetCtx.globalAlpha = 0.35;
-        targetCtx.strokeStyle = st.color;
-        targetCtx.lineWidth = st.size * 2.2;
-      } else {
-        targetCtx.globalAlpha = 1;
-        targetCtx.strokeStyle = st.color;
-        targetCtx.lineWidth = st.size;
-      }
-
-      targetCtx.beginPath();
-      st.points.forEach((pt, i) => {
-        if (i === 0) targetCtx.moveTo(pt.x, pt.y);
-        else targetCtx.lineTo(pt.x, pt.y);
-      });
-      targetCtx.stroke();
-      targetCtx.restore();
-    }
-
-    // --- ТЕКСТОВЫЕ БЛОКИ (ПЕРЕТАСКИВАНИЕ, ШРИФТ, РАЗМЕР, ЦВЕТ, ПРАВКА) ---
-    function createTextAtCenter() {
-      const center = screenToBoard(window.innerWidth / 2, window.innerHeight / 2);
-      const tx = {
-        id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-        type: 'text',
-        x: Math.round(center.x - 60),
-        y: Math.round(center.y - 20),
-        text: 'Новая запись',
-        color: currentColor,
-        fontSize: Math.max(18, currentSize * 5),
-        fontFamily: "'Inter', sans-serif"
-      };
-      expandBoardLikeMap(tx.x + 240, tx.y + 120);
-      boardElements.push(tx);
-      selectedTextId = tx.id;
-      renderTextLayer();
-      saveRoomElements();
-      logAction('добавил текст');
-    }
-
-    function selectTextBlock(id) {
-      selectedTextId = id;
-      textLayer.querySelectorAll('.text-item-wrap').forEach(wrap => {
-        const isSel = wrap.getAttribute('data-tx-id') === id;
-        wrap.classList.toggle('selected', isSel);
-      });
-    }
-
-    function renderTextLayer() {
-      textLayer.innerHTML = '';
-      const textItems = boardElements.filter(el => el.type === 'text');
-
-      for (const tx of textItems) {
-        const wrap = document.createElement('div');
-        wrap.className = 'text-item-wrap' + (selectedTextId === tx.id ? ' selected' : '');
-        wrap.setAttribute('data-tx-id', tx.id);
-        wrap.style.left = `${tx.x}px`;
-        wrap.style.top = `${tx.y}px`;
-
-        const box = document.createElement('div');
-        box.className = 'text-item-box';
-        box.textContent = tx.text || '';
-        box.style.color = tx.color || '#ffffff';
-        box.style.fontSize = `${tx.fontSize || 24}px`;
-        box.style.fontFamily = tx.fontFamily || "'Inter', sans-serif";
-
-        const toolbar = document.createElement('div');
-        toolbar.className = 'text-side-toolbar glass-strong';
-        toolbar.innerHTML = `
-          <div class="flex items-center justify-between gap-1">
-            <button type="button" class="edit-tx-btn spring-btn px-2 py-1 rounded-lg text-[11px] font-semibold" style="background: var(--accent); color: var(--accent-contrast)">Править</button>
-            <button type="button" class="del-tx-btn spring-btn px-2 py-1 rounded-lg text-[11px] font-semibold border" style="border-color: var(--border-subtle)">Удалить</button>
-          </div>
-          <select class="tx-font-select w-full px-2 py-1 rounded-lg text-xs border outline-none" style="background: var(--bg-main); border-color: var(--border-subtle); color: var(--text-primary)">
-            <option value="'Inter', sans-serif" ${tx.fontFamily === "'Inter', sans-serif" ? 'selected' : ''}>Inter (обычный)</option>
-            <option value="'Playfair Display', serif" ${tx.fontFamily === "'Playfair Display', serif" ? 'selected' : ''}>Playfair (заголовок)</option>
-            <option value="'JetBrains Mono', monospace" ${tx.fontFamily === "'JetBrains Mono', monospace" ? 'selected' : ''}>Mono (код)</option>
-          </select>
-          <div class="flex items-center gap-2">
-            <input type="range" min="12" max="96" value="${tx.fontSize || 24}" class="tx-size-range flex-1 accent-current" />
-            <span class="tx-size-val text-[11px] font-mono w-10 text-right">${tx.fontSize || 24}px</span>
-          </div>
-          <div class="flex items-center justify-between">
-            <span class="text-[11px]" style="color: var(--text-secondary)">Цвет</span>
-            <input type="color" value="${tx.color || '#ffffff'}" class="tx-color-input w-7 h-6 rounded border-0 bg-transparent cursor-pointer" />
-          </div>
-        `;
-
-        // Блокируем панорамирование доски при взаимодействии с блоком или тулбаром
-        const stopPan = (e) => {
-          e.stopPropagation();
-          isPanning = false;
-          suppressViewportPanUntil = Date.now() + 250;
-        };
-
-        toolbar.addEventListener('pointerdown', stopPan);
-        toolbar.addEventListener('mousedown', stopPan);
-        toolbar.addEventListener('touchstart', stopPan, { passive: true });
-
-        box.addEventListener('pointerdown', (e) => {
-          stopPan(e);
-          selectTextBlock(tx.id);
-          if (box.getAttribute('contenteditable') === 'true') return;
-          activeTextDrag = {
-            tx,
-            wrap,
-            startX: e.clientX,
-            startY: e.clientY,
-            origX: tx.x,
-            origY: tx.y,
-            moved: false
-          };
-          try { box.setPointerCapture(e.pointerId); } catch {}
+      if (colorInput) {
+        colorInput.value = state.user.color;
+        colorInput.addEventListener('input', (e) => {
+          state.user.color = e.target.value;
+          saveState();
+          renderSheet();
         });
-
-        box.addEventListener('pointermove', (e) => {
-          if (!activeTextDrag || activeTextDrag.tx.id !== tx.id) return;
-          e.stopPropagation();
-          const dx = (e.clientX - activeTextDrag.startX) / viewScale;
-          const dy = (e.clientY - activeTextDrag.startY) / viewScale;
-          if (Math.hypot(dx, dy) > 3) activeTextDrag.moved = true;
-          tx.x = Math.round(activeTextDrag.origX + dx);
-          tx.y = Math.round(activeTextDrag.origY + dy);
-          wrap.style.left = `${tx.x}px`;
-          wrap.style.top = `${tx.y}px`;
-        });
-
-        const finishDrag = (e) => {
-          if (!activeTextDrag || activeTextDrag.tx.id !== tx.id) return;
-          e.stopPropagation();
-          const moved = activeTextDrag.moved;
-          activeTextDrag = null;
-          suppressViewportPanUntil = Date.now() + 250;
-          try { box.releasePointerCapture(e.pointerId); } catch {}
-          if (moved) {
-            expandBoardLikeMap(tx.x + 220, tx.y + 120);
-            saveRoomElements();
-            logAction('перенёс текст');
-          }
-        };
-
-        box.addEventListener('pointerup', finishDrag);
-        box.addEventListener('pointercancel', finishDrag);
-
-        const enableInlineEdit = () => {
-          activeTextDrag = null;
-          isPanning = false;
-          suppressViewportPanUntil = Date.now() + 400;
-          selectTextBlock(tx.id);
-          box.setAttribute('contenteditable', 'true');
-          box.textContent = tx.text || '';
-          box.focus({ preventScroll: true });
-          const sel = window.getSelection();
-          if (sel) {
-            const range = document.createRange();
-            range.selectNodeContents(box);
-            range.collapse(false);
-            sel.removeAllRanges();
-            sel.addRange(range);
-          }
-        };
-
-        box.addEventListener('dblclick', (e) => {
-          stopPan(e);
-          enableInlineEdit();
-        });
-
-        box.addEventListener('input', () => {
-          tx.text = box.textContent || '';
-        });
-
-        box.addEventListener('blur', () => {
-          box.removeAttribute('contenteditable');
-          const trimmed = (box.textContent || '').trim();
-          if (!trimmed) {
-            boardElements = boardElements.filter(el => el.id !== tx.id);
-            if (selectedTextId === tx.id) selectedTextId = null;
-            renderTextLayer();
-            saveRoomElements();
-            logAction('удалил пустой текст');
-            return;
-          }
-          tx.text = box.textContent || trimmed;
-          box.textContent = tx.text;
-          saveRoomElements();
-          logAction(`изменил текст «${tx.text.slice(0, 24)}»`);
-        });
-
-        toolbar.querySelector('.edit-tx-btn').addEventListener('click', (e) => {
-          stopPan(e);
-          enableInlineEdit();
-        });
-
-        toolbar.querySelector('.del-tx-btn').addEventListener('click', (e) => {
-          stopPan(e);
-          boardElements = boardElements.filter(el => el.id !== tx.id);
-          if (selectedTextId === tx.id) selectedTextId = null;
-          renderTextLayer();
-          saveRoomElements();
-          logAction('удалил текст');
-        });
-
-        toolbar.querySelector('.tx-font-select').addEventListener('change', (e) => {
-          stopPan(e);
-          tx.fontFamily = e.target.value;
-          box.style.fontFamily = tx.fontFamily;
-          saveRoomElements();
-          logAction('изменил шрифт');
-        });
-
-        const sizeRange = toolbar.querySelector('.tx-size-range');
-        const sizeVal = toolbar.querySelector('.tx-size-val');
-        sizeRange.addEventListener('input', (e) => {
-          stopPan(e);
-          const sz = Number(e.target.value) || 24;
-          tx.fontSize = sz;
-          box.style.fontSize = `${sz}px`;
-          sizeVal.textContent = `${sz}px`;
-        });
-        sizeRange.addEventListener('change', (e) => {
-          stopPan(e);
-          saveRoomElements();
-          logAction('изменил размер текста');
-        });
-
-        toolbar.querySelector('.tx-color-input').addEventListener('input', (e) => {
-          stopPan(e);
-          tx.color = e.target.value;
-          box.style.color = tx.color;
-        });
-        toolbar.querySelector('.tx-color-input').addEventListener('change', (e) => {
-          stopPan(e);
-          saveRoomElements();
-          logAction('изменил цвет текста');
-        });
-
-        wrap.appendChild(box);
-        wrap.appendChild(toolbar);
-        textLayer.appendChild(wrap);
-      }
-    }
-
-    // --- УКАЗАТЕЛЬ И ЖЕСТЫ НА ВЬЮПОРТЕ ---
-    function startBoardPointer(clientX, clientY) {
-      if (!currentRoomId) return;
-      if (Date.now() < suppressViewportPanUntil) return;
-
-      const pt = screenToBoard(clientX, clientY);
-      broadcast({ type: 'cursor', roomId: currentRoomId, x: pt.x, y: pt.y });
-
-      if (currentTool === 'select') {
-        selectTextBlock(null);
-        isPanning = true;
-        panStart = { x: clientX - viewX, y: clientY - viewY };
-        return;
       }
 
-      if (currentTool === 'eraser') {
-        if (eraserMode === 'knife') {
-          isDrawing = true;
-          knifeStartScreen = { x: clientX, y: clientY };
-          knifeStartBoard = pt;
-          updateEraserUI(clientX, clientY);
-          return;
-        }
-        if (eraserMode === 'chunk') {
-          isDrawing = true;
-          currentStroke = { type: 'chunk_erase', erasedAny: eraseWholeChunkAt(pt) };
-          if (currentStroke.erasedAny) saveRoomElements();
-          return;
-        }
-      }
-
-      isDrawing = true;
-      if (currentTool === 'laser') {
-        currentStroke = { type: 'laser', color: currentColor, size: Math.max(3, currentSize), points: [pt], time: Date.now() };
-      } else if (currentTool === 'rect') {
-        currentStroke = { type: 'rect', startX: pt.x, startY: pt.y, x: pt.x, y: pt.y, w: 0, h: 0, color: currentColor, size: currentSize };
-      } else {
-        currentStroke = { type: 'stroke', mode: currentTool, color: currentColor, size: currentSize, points: [pt] };
-      }
-    }
-
-    function moveBoardPointer(clientX, clientY) {
-      if (!currentRoomId) return;
-      const pt = screenToBoard(clientX, clientY);
-      updateEraserUI(clientX, clientY);
-      broadcast({ type: 'cursor', roomId: currentRoomId, x: pt.x, y: pt.y });
-
-      if (isPanning) {
-        viewX = clientX - panStart.x;
-        viewY = clientY - panStart.y;
-        updateTransform();
-        return;
-      }
-
-      if (!isDrawing) return;
-
-      if (currentTool === 'eraser' && eraserMode === 'knife') {
-        return;
-      }
-
-      if (currentTool === 'eraser' && eraserMode === 'chunk' && currentStroke?.type === 'chunk_erase') {
-        if (eraseWholeChunkAt(pt)) {
-          currentStroke.erasedAny = true;
-          saveRoomElements();
-        }
-        return;
-      }
-
-      if (!currentStroke) return;
-      expandBoardLikeMap(pt.x, pt.y);
-
-      if (currentStroke.type === 'rect') {
-        currentStroke.x = Math.min(currentStroke.startX, pt.x);
-        currentStroke.y = Math.min(currentStroke.startY, pt.y);
-        currentStroke.w = Math.abs(pt.x - currentStroke.startX);
-        currentStroke.h = Math.abs(pt.y - currentStroke.startY);
-        renderCanvas();
-      } else if (currentStroke.type === 'laser') {
-        currentStroke.points.push(pt);
-        currentStroke.time = Date.now();
-        laserTrails.push({ ...currentStroke, points: [...currentStroke.points] });
-        renderCanvas();
-      } else {
-        currentStroke.points.push(pt);
-        renderCanvas();
-      }
-    }
-
-    function endBoardPointer(clientX = null, clientY = null) {
-      if (isPanning) {
-        isPanning = false;
-        return;
-      }
-      if (!isDrawing) return;
-      isDrawing = false;
-
-      if (currentTool === 'eraser' && eraserMode === 'knife') {
-        const endBoard = (clientX !== null && clientY !== null) ? screenToBoard(clientX, clientY) : knifeStartBoard;
-        if (knifeStartBoard && endBoard && Math.hypot(endBoard.x - knifeStartBoard.x, endBoard.y - knifeStartBoard.y) > 6) {
-          if (cutWithKnifeLine(knifeStartBoard, endBoard)) {
-            saveRoomElements();
-            logAction('разрезал объект ножиком');
-          }
-        }
-        knifeStartScreen = null;
-        knifeStartBoard = null;
-        updateEraserUI(clientX, clientY);
-        return;
-      }
-
-      if (currentTool === 'eraser' && eraserMode === 'chunk' && currentStroke?.type === 'chunk_erase') {
-        if (currentStroke.erasedAny) {
-          saveRoomElements();
-          logAction('стёр объект по куску');
-        }
-        currentStroke = null;
-        return;
-      }
-
-      if (!currentStroke) return;
-
-      if (currentStroke.type === 'laser') {
-        laserTrails.push({ ...currentStroke, time: Date.now() });
-        currentStroke = null;
-        renderCanvas();
-        return;
-      }
-
-      if (currentStroke.type === 'rect' && (currentStroke.w > 4 || currentStroke.h > 4)) {
-        const finalizedRect = {
-          id: 'el_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-          type: 'rect',
-          x: currentStroke.x,
-          y: currentStroke.y,
-          w: currentStroke.w,
-          h: currentStroke.h,
-          color: currentStroke.color,
-          size: currentStroke.size
-        };
-        boardElements.push(finalizedRect);
-        saveRoomElements();
-        logAction('нарисовал рамку');
-      } else if (currentStroke.type === 'stroke' && currentStroke.points.length > 0) {
-        const finalizedStroke = {
-          id: 'el_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-          type: 'stroke',
-          mode: currentStroke.mode,
-          color: currentStroke.color,
-          size: currentStroke.size,
-          points: currentStroke.points
-        };
-        boardElements.push(finalizedStroke);
-        saveRoomElements();
-        logAction(currentStroke.mode === 'eraser' ? 'стёр часть доски' : 'сделал штрих');
-      }
-
-      currentStroke = null;
-      renderCanvas();
-    }
-
-    // --- КУРСОРЫ И РЕАКЦИИ ---
-    function renderRemoteCursors() {
-      cursorsLayer.innerHTML = '';
-      const now = Date.now();
-      Object.entries(remoteCursors).forEach(([uid, info]) => {
-        if (now - info.lastSeen > 8000) {
-          delete remoteCursors[uid];
-          return;
-        }
-        const div = document.createElement('div');
-        div.className = 'remote-cursor';
-        div.style.left = `${info.x}px`;
-        div.style.top = `${info.y}px`;
-        div.innerHTML = `
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M2 1.5L13.5 8.2L8.1 9.6L6.2 14.5L2 1.5Z" fill="${info.color || '#ffffff'}" stroke="#000000" stroke-width="1.2"/>
-          </svg>
-          <div class="remote-cursor-badge">${escapeHtml(info.name || 'Участник')}</div>
-        `;
-        cursorsLayer.appendChild(div);
-      });
-      renderSheet();
-    }
-
-    function spawnReaction(emoji, x, y) {
-      const el = document.createElement('div');
-      el.className = 'floating-reaction';
-      el.textContent = emoji;
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      reactionsLayer.appendChild(el);
-      setTimeout(() => el.remove(), 1650);
-    }
-
-    // --- ШТОРКА УЧАСТНИКОВ И ЖУРНАЛА ---
-    function renderSheet() {
-      if (!currentRoomId) return;
-      const rd = ensureRoomData(currentRoomId);
-      const activeRemotes = Object.entries(remoteCursors).filter(([, v]) => Date.now() - v.lastSeen <= 8000);
-      const totalOnline = 1 + activeRemotes.length;
-      document.getElementById('online-count-badge').textContent = String(totalOnline);
-
-      const participantsEl = document.getElementById('participants-list');
-      const pills = [
-        `<span class="px-2.5 py-1 rounded-full text-xs font-medium border flex items-center gap-1.5" style="border-color: var(--border-subtle)">
-          <span class="w-2 h-2 rounded-full" style="background:${state.user.color}"></span>${escapeHtml(state.user.name)} (вы)
-        </span>`,
-        ...activeRemotes.map(([, c]) => `
-          <span class="px-2.5 py-1 rounded-full text-xs font-medium border flex items-center gap-1.5" style="border-color: var(--border-subtle)">
-            <span class="w-2 h-2 rounded-full" style="background:${c.color || '#888'}"></span>${escapeHtml(c.name || 'Участник')}
-          </span>
-        `)
-      ];
-      participantsEl.innerHTML = pills.join('');
-
-      const logEl = document.getElementById('activity-log-list');
-      logEl.innerHTML = (rd.logs || []).map(item => `
-        <div class="px-3 py-2 rounded-xl border flex items-center justify-between gap-2" style="border-color: var(--border-subtle)">
-          <span>${escapeHtml(item.text)}</span>
-          <span class="font-mono text-[10px] shrink-0" style="color: var(--text-secondary)">${item.time}</span>
-        </div>
-      `).join('');
-    }
-
-    // --- ЭКСПОРТ PNG ---
-    function exportBoardPng() {
-      const exportCanvas = document.createElement('canvas');
-      exportCanvas.width = boardWidth;
-      exportCanvas.height = boardHeight;
-      const ectx = exportCanvas.getContext('2d');
-      ectx.drawImage(canvas, 0, 0);
-
-      for (const el of boardElements) {
-        if (el.type === 'text') {
-          ectx.save();
-          ectx.fillStyle = el.color || '#ffffff';
-          ectx.font = `${el.fontSize || 24}px ${el.fontFamily || "'Inter', sans-serif"}`;
-          ectx.textBaseline = 'top';
-          const lines = String(el.text || '').split('\n');
-          const lineHeight = Math.round((el.fontSize || 24) * 1.25);
-          lines.forEach((line, idx) => {
-            ectx.fillText(line, el.x + 8, el.y + 4 + idx * lineHeight);
-          });
-          ectx.restore();
-        }
-      }
-
-      const link = document.createElement('a');
-      link.download = `teleboard-${currentRoomId || 'board'}.png`;
-      link.href = exportCanvas.toDataURL('image/png');
-      link.click();
-      showToast('PNG сохранён');
-      logAction('экспортировал доску в PNG');
-    }
-
-    // --- ИНИЦИАЛИЗАЦИЯ СОБЫТИЙ ---
-    function initEvents() {
-      document.getElementById('theme-toggle-lobby').addEventListener('click', () => {
-        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-      });
-      document.getElementById('theme-toggle-board').addEventListener('click', () => {
-        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      document.getElementById('tab-public')?.addEventListener('click', () => {
+        activeTab = 'public';
+        document.getElementById('tab-public').style.background = 'var(--accent)';
+        document.getElementById('tab-public').style.color = 'var(--accent-contrast)';
+        document.getElementById('tab-private').style.background = 'transparent';
+        document.getElementById('tab-private').style.color = 'var(--text-secondary)';
+        renderLobby();
       });
 
-      document.getElementById('user-name-input').addEventListener('input', (e) => {
-        state.user.name = e.target.value.trim() || 'Участник';
-        saveState();
-      });
-      document.getElementById('user-color-input').addEventListener('input', (e) => {
-        state.user.color = e.target.value;
-        saveState();
+      document.getElementById('tab-private')?.addEventListener('click', () => {
+        activeTab = 'private';
+        document.getElementById('tab-private').style.background = 'var(--accent)';
+        document.getElementById('tab-private').style.color = 'var(--accent-contrast)';
+        document.getElementById('tab-public').style.background = 'transparent';
+        document.getElementById('tab-public').style.color = 'var(--text-secondary)';
+        renderLobby();
       });
 
-      document.getElementById('tab-public').addEventListener('click', () => { activeTab = 'public'; renderLobby(); });
-      document.getElementById('tab-private').addEventListener('click', () => { activeTab = 'private'; renderLobby(); });
-      document.getElementById('room-search-input').addEventListener('input', renderLobby);
+      document.getElementById('room-search-input')?.addEventListener('input', renderLobby);
 
       // Создание комнаты
-      let modalPrivate = false;
       const createModal = document.getElementById('create-room-modal');
-      document.getElementById('open-create-room-btn').addEventListener('click', () => {
-        modalPrivate = activeTab === 'private';
-        document.getElementById('new-room-name').value = '';
-        updateCreateTypeButtons();
+      document.getElementById('open-create-room-btn')?.addEventListener('click', () => {
+        isNewRoomPrivate = activeTab === 'private';
+        document.getElementById('type-public-btn').style.background = !isNewRoomPrivate ? 'var(--accent)' : 'transparent';
+        document.getElementById('type-public-btn').style.color = !isNewRoomPrivate ? 'var(--accent-contrast)' : 'var(--text-secondary)';
+        document.getElementById('type-private-btn').style.background = isNewRoomPrivate ? 'var(--accent)' : 'transparent';
+        document.getElementById('type-private-btn').style.color = isNewRoomPrivate ? 'var(--accent-contrast)' : 'var(--text-secondary)';
         createModal.classList.remove('hidden');
       });
-      document.getElementById('cancel-create-room-btn').addEventListener('click', () => createModal.classList.add('hidden'));
 
-      function updateCreateTypeButtons() {
-        const pub = document.getElementById('type-public-btn');
-        const prv = document.getElementById('type-private-btn');
-        if (!modalPrivate) {
-          pub.style.background = 'var(--accent)'; pub.style.color = 'var(--accent-contrast)';
-          prv.style.background = 'transparent'; prv.style.color = 'var(--text-secondary)';
-        } else {
-          prv.style.background = 'var(--accent)'; prv.style.color = 'var(--accent-contrast)';
-          pub.style.background = 'transparent'; pub.style.color = 'var(--text-secondary)';
-        }
-      }
-      document.getElementById('type-public-btn').addEventListener('click', () => { modalPrivate = false; updateCreateTypeButtons(); });
-      document.getElementById('type-private-btn').addEventListener('click', () => { modalPrivate = true; updateCreateTypeButtons(); });
+      document.getElementById('type-public-btn')?.addEventListener('click', () => {
+        isNewRoomPrivate = false;
+        document.getElementById('type-public-btn').style.background = 'var(--accent)';
+        document.getElementById('type-public-btn').style.color = 'var(--accent-contrast)';
+        document.getElementById('type-private-btn').style.background = 'transparent';
+        document.getElementById('type-private-btn').style.color = 'var(--text-secondary)';
+      });
 
-      document.getElementById('confirm-create-room-btn').addEventListener('click', () => {
-        const title = document.getElementById('new-room-name').value.trim() || (modalPrivate ? 'Приватная доска' : 'Новая доска');
-        const prefix = modalPrivate ? 'PRV' : 'PUB';
+      document.getElementById('type-private-btn')?.addEventListener('click', () => {
+        isNewRoomPrivate = true;
+        document.getElementById('type-private-btn').style.background = 'var(--accent)';
+        document.getElementById('type-private-btn').style.color = 'var(--accent-contrast)';
+        document.getElementById('type-public-btn').style.background = 'transparent';
+        document.getElementById('type-public-btn').style.color = 'var(--text-secondary)';
+      });
+
+      document.getElementById('cancel-create-room-btn')?.addEventListener('click', () => {
+        createModal.classList.add('hidden');
+      });
+
+      document.getElementById('confirm-create-room-btn')?.addEventListener('click', () => {
+        const nameField = document.getElementById('new-room-name');
+        const roomName = (nameField?.value || '').trim() || 'Новая доска';
+        const prefix = isNewRoomPrivate ? 'PRV' : 'PUB';
         const code = `${prefix}-${Math.floor(100 + Math.random() * 900)}`;
         const room = {
-          id: 'r_' + Date.now().toString(36),
-          title,
-          isPrivate: modalPrivate,
+          id: 'r_' + Date.now(),
+          name: roomName,
           code,
-          grid: 'dots'
+          isPrivate: isNewRoomPrivate
         };
         state.rooms.unshift(room);
         ensureRoomData(room.id);
         saveState();
-        broadcast({ type: 'rooms_update', rooms: state.rooms });
+        if (nameField) nameField.value = '';
         createModal.classList.add('hidden');
-        renderLobby();
+        broadcast({ type: 'rooms_update', rooms: state.rooms });
         enterRoom(room.id);
       });
 
       // Вход по коду
       const codeModal = document.getElementById('code-modal');
-      document.getElementById('open-code-modal-btn').addEventListener('click', () => {
-        document.getElementById('join-code-input').value = '';
+      document.getElementById('open-code-modal-btn')?.addEventListener('click', () => {
         codeModal.classList.remove('hidden');
+        document.getElementById('join-code-input')?.focus();
       });
-      document.getElementById('cancel-code-btn').addEventListener('click', () => codeModal.classList.add('hidden'));
-      document.getElementById('confirm-code-btn').addEventListener('click', () => {
-        const code = document.getElementById('join-code-input').value.trim().toUpperCase();
-        const found = state.rooms.find(r => r.code.toUpperCase() === code);
+      document.getElementById('cancel-code-btn')?.addEventListener('click', () => {
+        codeModal.classList.add('hidden');
+      });
+      document.getElementById('confirm-code-btn')?.addEventListener('click', () => {
+        const input = document.getElementById('join-code-input');
+        const code = (input?.value || '').trim().toUpperCase();
+        if (!code) return;
+        const found = state.rooms.find((r) => r.code.toUpperCase() === code);
         if (!found) {
           showToast('Комната с таким кодом не найдена');
           return;
         }
         codeModal.classList.add('hidden');
+        if (input) input.value = '';
         enterRoom(found.id);
       });
 
-      // Навигация с доски
-      document.getElementById('back-to-lobby-btn').addEventListener('click', () => {
-        logAction('вышел из комнаты');
-        currentRoomId = null;
-        boardScreen.classList.add('hidden');
-        lobbyScreen.classList.remove('hidden');
-        renderLobby();
+      // Навигация и шторка
+      document.getElementById('back-to-lobby-btn')?.addEventListener('click', leaveCurrentRoom);
+      document.getElementById('open-sheet-btn')?.addEventListener('click', openActivitySheet);
+      document.getElementById('close-sheet-btn')?.addEventListener('click', closeActivitySheet);
+      document.getElementById('copy-room-code-btn')?.addEventListener('click', () => {
+        const room = state.rooms.find((r) => r.id === currentRoomId);
+        if (!room) return;
+        const temp = document.createElement('textarea');
+        temp.value = room.code;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('Код скопирован: ' + room.code);
+        } catch {
+          showToast('Код: ' + room.code);
+        }
+        temp.remove();
       });
 
-      // Шторка участников и журнала
-      const sheet = document.getElementById('activity-sheet');
-      document.getElementById('open-sheet-btn').addEventListener('click', () => {
-        renderSheet();
-        sheet.classList.remove('closed');
-      });
-      document.getElementById('close-sheet-btn').addEventListener('click', () => sheet.classList.add('closed'));
-      document.getElementById('copy-room-code-btn').addEventListener('click', () => {
-        const code = document.getElementById('sheet-room-code').textContent || '';
-        const tmp = document.createElement('textarea');
-        tmp.value = code;
-        document.body.appendChild(tmp);
-        tmp.select();
-        try { document.execCommand('copy'); } catch {}
-        document.body.removeChild(tmp);
-        showToast(`Код ${code} скопирован`);
-      });
+      // Масштаб
+      document.getElementById('zoom-in-btn')?.addEventListener('click', () => setZoom(scale * 1.18));
+      document.getElementById('zoom-out-btn')?.addEventListener('click', () => setZoom(scale / 1.18));
+      document.getElementById('zoom-reset-btn')?.addEventListener('click', resetViewToCenter);
 
-      // Масштаб как на картах
-      document.getElementById('zoom-in-btn').addEventListener('click', () => zoomAt(1.2));
-      document.getElementById('zoom-out-btn').addEventListener('click', () => zoomAt(0.82));
-      document.getElementById('zoom-reset-btn').addEventListener('click', centerView);
-
-      viewport.addEventListener('wheel', (e) => {
+      boardViewport.addEventListener('wheel', (e) => {
         e.preventDefault();
-        zoomAt(e.deltaY < 0 ? 1.12 : 0.89, e.clientX, e.clientY);
+        if (e.ctrlKey || e.metaKey) {
+          const factor = e.deltaY < 0 ? 1.1 : 0.9;
+          setZoom(scale * factor, e.clientX, e.clientY);
+        } else {
+          panX -= e.deltaX;
+          panY -= e.deltaY;
+          updateTransform();
+        }
       }, { passive: false });
 
-      // Мышь и тач-жесты
-      viewport.addEventListener('mousedown', (e) => startBoardPointer(e.clientX, e.clientY));
-      window.addEventListener('mousemove', (e) => moveBoardPointer(e.clientX, e.clientY));
-      window.addEventListener('mouseup', (e) => endBoardPointer(e.clientX, e.clientY));
-
-      viewport.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 2) {
-          isDrawing = false;
-          isPanning = false;
-          const dx = e.touches[0].clientX - e.touches[1].clientX;
-          const dy = e.touches[0].clientY - e.touches[1].clientY;
-          initialPinchDist = Math.hypot(dx, dy);
-          initialPinchScale = viewScale;
-          panStart = {
-            x: (e.touches[0].clientX + e.touches[1].clientX) / 2 - viewX,
-            y: (e.touches[0].clientY + e.touches[1].clientY) / 2 - viewY
-          };
-        } else if (e.touches.length === 1) {
-          if (Date.now() < suppressViewportPanUntil) return;
-          if (e.target.closest('.text-item-wrap')) return;
-          startBoardPointer(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
-
-      viewport.addEventListener('touchmove', (e) => {
-        if (e.touches.length === 2 && initialPinchDist > 0) {
-          const dx = e.touches[0].clientX - e.touches[1].clientX;
-          const dy = e.touches[0].clientY - e.touches[1].clientY;
-          const dist = Math.hypot(dx, dy);
-          const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-          const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
-          viewScale = Math.min(3, Math.max(0.25, initialPinchScale * (dist / initialPinchDist)));
-          viewX = midX - panStart.x * (viewScale / initialPinchScale);
-          viewY = midY - panStart.y * (viewScale / initialPinchScale);
-          updateTransform();
-        } else if (e.touches.length === 1) {
-          moveBoardPointer(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
-      viewport.addEventListener('touchend', (e) => {
-        initialPinchDist = 0;
-        const t = e.changedTouches?.[0];
-        endBoardPointer(t ? t.clientX : null, t ? t.clientY : null);
-      }, { passive: true });
-
-      // Инструменты дока
-      document.querySelectorAll('.tool-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const tool = btn.getAttribute('data-tool');
-          setTool(tool);
-        });
+      // Инструменты
+      document.querySelectorAll('.tool-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setActiveTool(btn.dataset.tool));
       });
 
-      document.getElementById('add-text-btn').addEventListener('click', () => {
-        createTextAtCenter();
-      });
+      document.getElementById('add-text-btn')?.addEventListener('click', addTextAtCenter);
 
-      document.getElementById('add-photo-btn').addEventListener('click', () => {
-        document.getElementById('photo-file-input').click();
-      });
-
-      document.getElementById('photo-file-input').addEventListener('change', (e) => {
+      // Загрузка картинки
+      const photoInput = document.getElementById('photo-file-input');
+      document.getElementById('add-photo-btn')?.addEventListener('click', () => photoInput?.click());
+      photoInput?.addEventListener('change', (e) => {
         const file = e.target.files?.[0];
-        if (!file) return;
+        if (!file || !currentRoomId) return;
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const center = screenToBoard(window.innerWidth / 2, window.innerHeight / 2);
-            const maxW = 420;
-            const ratio = img.width > maxW ? maxW / img.width : 1;
-            const w = Math.round(img.width * ratio);
-            const h = Math.round(img.height * ratio);
-            const x = Math.round(center.x - w / 2);
-            const y = Math.round(center.y - h / 2);
-            expandBoardLikeMap(x + w + 100, y + h + 100);
+            pushUndo();
+            const maxDim = 420;
+            const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const w = Math.max(60, Math.round(img.width * ratio));
+            const h = Math.max(60, Math.round(img.height * ratio));
             boardElements.push({
               id: 'img_' + Date.now(),
               type: 'image',
-              x, y, w, h,
               src: String(reader.result),
-              _imgObj: img
+              x: Math.round(boardWidth / 2 - w / 2),
+              y: Math.round(boardHeight / 2 - h / 2),
+              w,
+              h
             });
-            saveRoomElements();
             renderCanvas();
+            syncRoomSnapshot();
             logAction('добавил картинку');
           };
           img.src = String(reader.result);
@@ -2002,134 +1657,281 @@
         e.target.value = '';
       });
 
+      // Поповер стиля
       const stylePopover = document.getElementById('style-popover');
-      document.getElementById('toggle-style-btn').addEventListener('click', () => {
-        stylePopover.classList.toggle('hidden');
+      document.getElementById('toggle-style-btn')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stylePopover?.classList.toggle('hidden');
       });
 
-      document.querySelectorAll('.color-swatch').forEach(sw => {
+      document.querySelectorAll('.color-swatch').forEach((sw) => {
         sw.addEventListener('click', () => {
-          currentColor = sw.getAttribute('data-color');
-          document.getElementById('custom-color-input').value = currentColor;
+          strokeColor = sw.dataset.color;
+          updateStylePopoverUI();
         });
       });
-      document.getElementById('custom-color-input').addEventListener('input', (e) => {
-        currentColor = e.target.value;
+
+      document.getElementById('custom-color-input')?.addEventListener('input', (e) => {
+        strokeColor = e.target.value;
       });
 
-      const strokeInput = document.getElementById('stroke-size-input');
-      const strokeVal = document.getElementById('stroke-size-val');
-      strokeInput.addEventListener('input', () => {
-        currentSize = Number(strokeInput.value) || 4;
-        strokeVal.textContent = `${currentSize}px`;
+      document.getElementById('stroke-size-input')?.addEventListener('input', (e) => {
+        strokeSize = Number(e.target.value) || 4;
+        updateStylePopoverUI();
+      });
+
+      document.querySelectorAll('.grid-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          gridMode = btn.dataset.grid;
+          updateStylePopoverUI();
+          renderCanvas();
+        });
+      });
+
+      // Настройки ластика
+      document.getElementById('eraser-size-slider')?.addEventListener('input', (e) => {
+        eraserSize = Number(e.target.value) || 14;
         updateEraserUI();
       });
 
-      if (eraserSizeSlider) {
-        eraserSizeSlider.addEventListener('input', () => {
-          currentSize = Number(eraserSizeSlider.value) || 4;
-          strokeInput.value = String(currentSize);
-          strokeVal.textContent = `${currentSize}px`;
-          updateEraserUI();
-        });
-      }
-
-      document.querySelectorAll('.eraser-mode-btn').forEach(btn => {
+      document.querySelectorAll('.eraser-mode-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          eraserMode = btn.getAttribute('data-eraser-mode') || 'normal';
-          knifeStartScreen = null;
-          knifeStartBoard = null;
+          eraserMode = btn.dataset.eraserMode;
           updateEraserUI();
         });
       });
 
-      viewport.addEventListener('mouseleave', () => updateEraserUI(null, null));
-
-      document.querySelectorAll('.grid-mode-btn').forEach(gb => {
-        gb.addEventListener('click', () => {
-          const room = state.rooms.find(r => r.id === currentRoomId);
-          if (!room) return;
-          room.grid = gb.getAttribute('data-grid');
-          saveState();
-          renderCanvas();
-          logAction('изменил сетку доски');
-        });
+      // Отмена и очистка
+      document.getElementById('undo-btn')?.addEventListener('click', () => {
+        if (!undoStack.length) {
+          showToast('Нечего отменять');
+          return;
+        }
+        const prev = JSON.parse(undoStack.pop());
+        boardElements = prev.elements || [];
+        boardWidth = prev.width || boardWidth;
+        boardHeight = prev.height || boardHeight;
+        applyBoardSize();
+        renderCanvas();
+        renderTextLayer();
+        syncRoomSnapshot();
       });
 
-      document.getElementById('undo-btn').addEventListener('click', () => {
+      document.getElementById('clear-board-btn')?.addEventListener('click', () => {
         if (!boardElements.length) return;
-        boardElements.pop();
-        saveRoomElements();
-        renderCanvas();
-        logAction('отменил последнее действие');
-      });
-
-      document.getElementById('clear-board-btn').addEventListener('click', () => {
+        pushUndo();
         boardElements = [];
-        saveRoomElements();
+        selectedTextId = null;
         renderCanvas();
+        renderTextLayer();
+        syncRoomSnapshot();
         logAction('очистил доску');
       });
 
-      document.getElementById('export-png-btn').addEventListener('click', exportBoardPng);
+      // Экспорт PNG
+      document.getElementById('export-png-btn')?.addEventListener('click', () => {
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = boardWidth;
+        exportCanvas.height = boardHeight;
+        const ectx = exportCanvas.getContext('2d');
+        ectx.drawImage(canvas, 0, 0);
+        boardElements.filter((el) => el.type === 'text').forEach((t) => {
+          ectx.save();
+          ectx.fillStyle = t.color || strokeColor;
+          ectx.font = `${t.fontSize || 20}px ${t.fontFamily || 'Inter, sans-serif'}`;
+          ectx.textBaseline = 'top';
+          ectx.fillText(t.text || '', t.x + 8, t.y + 4);
+          ectx.restore();
+        });
+        const link = document.createElement('a');
+        link.download = 'teleboard.png';
+        link.href = exportCanvas.toDataURL('image/png');
+        link.click();
+        showToast('PNG сохранён');
+      });
 
-      document.querySelectorAll('.reaction-btn').forEach(rb => {
-        rb.addEventListener('click', () => {
-          const emoji = rb.getAttribute('data-emoji');
-          const pt = screenToBoard(window.innerWidth / 2 + (Math.random() * 120 - 60), window.innerHeight * 0.65);
-          spawnReaction(emoji, pt.x, pt.y);
-          broadcast({ type: 'reaction', roomId: currentRoomId, emoji, x: pt.x, y: pt.y });
+      // Реакции
+      document.querySelectorAll('.reaction-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!currentRoomId) return;
+          const emoji = btn.dataset.emoji;
+          const rx = boardWidth / 2 + (Math.random() - 0.5) * 180;
+          const ry = boardHeight / 2 + (Math.random() - 0.5) * 120;
+          spawnReaction(emoji, rx, ry);
+          broadcast({ type: 'reaction', roomId: currentRoomId, emoji, x: rx, y: ry });
         });
       });
 
-      if (channel) {
-        channel.onmessage = (event) => {
-          const data = event.data;
-          if (!data || data.senderId === state.user.id) return;
+      // Взаимодействие с холстом
+      boardViewport.addEventListener('pointerdown', (e) => {
+        if (!currentRoomId) return;
+        if (selectedTextId && !e.target.closest('.text-item-wrap')) {
+          selectedTextId = null;
+          renderTextLayer();
+        }
 
-          if (data.type === 'rooms_update' && Array.isArray(data.rooms)) {
-            state.rooms = data.rooms;
-            saveState();
-            if (!currentRoomId) renderLobby();
-          }
+        const pt = clientToWorld(e.clientX, e.clientY);
 
-          if (data.roomId && data.roomId === currentRoomId) {
-            if (data.type === 'cursor') {
-              remoteCursors[data.senderId] = {
-                x: data.x,
-                y: data.y,
-                name: data.senderName,
-                color: data.senderColor,
-                lastSeen: Date.now()
-              };
-              renderRemoteCursors();
-            } else if (data.type === 'reaction') {
-              spawnReaction(data.emoji, data.x, data.y);
-            } else if (data.type === 'room_sync' && data.roomData) {
-              state.roomData[currentRoomId] = data.roomData;
-              saveState();
-              boardElements = JSON.parse(JSON.stringify(data.roomData.elements || []));
-              renderCanvas();
-              renderTextLayer();
-              renderSheet();
+        if (activeTool === 'select' || e.button === 1) {
+          isPanning = true;
+          activePointerId = e.pointerId;
+          panStart = { x: e.clientX, y: e.clientY, panX, panY };
+          boardViewport.setPointerCapture(e.pointerId);
+          return;
+        }
+
+        isDrawing = true;
+        activePointerId = e.pointerId;
+        boardViewport.setPointerCapture(e.pointerId);
+
+        if (activeTool === 'pen' || activeTool === 'marker') {
+          pushUndo();
+          currentStroke = {
+            id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+            type: 'stroke',
+            tool: activeTool,
+            color: strokeColor,
+            size: activeTool === 'marker' ? Math.max(12, strokeSize * 3) : strokeSize,
+            points: [pt]
+          };
+          renderCanvas();
+        } else if (activeTool === 'laser') {
+          laserPoints = [pt];
+          renderCanvas();
+        } else if (activeTool === 'rect') {
+          pushUndo();
+          currentRect = {
+            id: 'rc_' + Date.now(),
+            type: 'rect',
+            color: strokeColor,
+            size: strokeSize,
+            startX: pt.x,
+            startY: pt.y,
+            x: pt.x,
+            y: pt.y,
+            w: 0,
+            h: 0
+          };
+          renderCanvas();
+        } else if (activeTool === 'eraser') {
+          pushUndo();
+          eraseAtPoint(pt.x, pt.y);
+        }
+      });
+
+      boardViewport.addEventListener('pointermove', (e) => {
+        if (!currentRoomId) return;
+        const pt = clientToWorld(e.clientX, e.clientY);
+
+        broadcast({ type: 'cursor', roomId: currentRoomId, x: pt.x, y: pt.y });
+
+        if (activeTool === 'eraser') {
+          eraserCursor.style.display = 'block';
+          eraserCursor.style.left = e.clientX + 'px';
+          eraserCursor.style.top = e.clientY + 'px';
+          const diameter = Math.max(8, eraserSize * scale);
+          eraserCursor.style.width = diameter + 'px';
+          eraserCursor.style.height = diameter + 'px';
+        } else {
+          eraserCursor.style.display = 'none';
+        }
+
+        if (e.pointerId !== activePointerId) return;
+
+        if (isPanning) {
+          panX = panStart.panX + (e.clientX - panStart.x);
+          panY = panStart.panY + (e.clientY - panStart.y);
+          updateTransform();
+          return;
+        }
+
+        if (!isDrawing) return;
+
+        if (currentStroke) {
+          currentStroke.points.push(pt);
+          renderCanvas();
+        } else if (activeTool === 'laser') {
+          laserPoints.push(pt);
+          if (laserPoints.length > 24) laserPoints.shift();
+          renderCanvas();
+        } else if (currentRect) {
+          currentRect.x = Math.min(currentRect.startX, pt.x);
+          currentRect.y = Math.min(currentRect.startY, pt.y);
+          currentRect.w = Math.abs(pt.x - currentRect.startX);
+          currentRect.h = Math.abs(pt.y - currentRect.startY);
+          renderCanvas();
+        } else if (activeTool === 'eraser') {
+          eraseAtPoint(pt.x, pt.y);
+        }
+      });
+
+      const finishPointer = (e) => {
+        if (e.pointerId !== activePointerId) return;
+        activePointerId = null;
+        isPanning = false;
+
+        if (isDrawing) {
+          isDrawing = false;
+          if (currentStroke) {
+            boardElements.push(currentStroke);
+            currentStroke = null;
+            renderCanvas();
+            syncRoomSnapshot();
+            logAction('нарисовал штрих');
+          } else if (currentRect) {
+            if (currentRect.w > 4 || currentRect.h > 4) {
+              boardElements.push({
+                id: currentRect.id,
+                type: 'rect',
+                color: currentRect.color,
+                size: currentRect.size,
+                x: currentRect.x,
+                y: currentRect.y,
+                w: currentRect.w,
+                h: currentRect.h
+              });
+              syncRoomSnapshot();
+              logAction('добавил рамку');
             }
+            currentRect = null;
+            renderCanvas();
+          } else if (activeTool === 'laser') {
+            setTimeout(() => {
+              laserPoints = [];
+              renderCanvas();
+            }, 350);
+          } else if (activeTool === 'eraser') {
+            syncRoomSnapshot();
           }
-        };
+        }
+      };
+
+      boardViewport.addEventListener('pointerup', finishPointer);
+      boardViewport.addEventListener('pointercancel', finishPointer);
+
+      if (channel) {
+        channel.onmessage = (ev) => handleIncomingRealtimeMessage(ev.data);
       }
 
-      setInterval(renderRemoteCursors, 2500);
       window.addEventListener('resize', () => {
-        if (currentRoomId) updateTransform();
+        if (currentRoomId) {
+          renderCanvas();
+        }
       });
     }
 
-    // --- ЗАПУСК ---
-    loadState();
-    applyTheme(state.theme);
-    initEvents();
-    lobbyScreen.classList.remove('hidden');
-    boardScreen.classList.add('hidden');
-    renderLobby();
-  </script>
+    function initApp() {
+      applyTheme(state.theme || 'dark');
+      setActiveTool(activeTool);
+      updateStylePopoverUI();
+      updateEraserUI();
+      bindEvents();
+      renderLobby();
+      connectRealtimeSocket();
+      setInterval(renderRemoteCursors, 2500);
+    }
 
-</body></html>
+    initApp();
+  </script>
+</body>
+</html>
